@@ -1,0 +1,19 @@
+{
+    "Name": "Apple Inc.",
+    "Ticker": "AAPL",
+    "Exchange": "NASDAQ",
+    "Sector": "Tech",
+    "Status": "Invested",
+    "Date Added": "2024-01-15",
+    "Date Invested": "2024-01-20",
+    "Purchase Price": 185.50,
+    "Current Price": 192.75,
+    "Target Price": 220.00,
+    "Stop Loss": 170.00,
+    "Shares Owned": 50,
+    "Thesis / Notes": "Strong fundamentals, growing services revenue, excellent brand loyalty. Positioned well for AI integration across product ecosystem.",
+    "Tags": [
+        "AI",
+        "High Growth"
+    ]
+}

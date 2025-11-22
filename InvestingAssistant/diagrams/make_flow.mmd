@@ -1,0 +1,99 @@
+flowchart LR
+  %% Lanes
+  subgraph Slack [User Slack]
+    direction TB
+    U1([User message]) --> S_TRIGGER[Slack trigger]
+    S_REPLY_SUCCESS[Reply Success]
+    S_REPLY_NEEDMORE[Need more data]
+  end
+
+  subgraph Extractor [OpenAI Extractor]
+    direction TB
+    EXTRACT[Extract JSON]
+    GEN_CORR[Generate correlation id]
+    DEC_AIR{Is Airtable action required?}
+    VALIDATE[Validate data]
+    DEC_VALID{Validation OK}
+  end
+
+  subgraph DataSources [External data]
+    direction TB
+    CHECK_MISSING{Missing fields}
+    FETCH[Fetch missing data]
+    MERGE[Merge and normalize]
+  end
+
+  subgraph Airtable [Airtable]
+    direction TB
+    GEN_IDEMP[Generate idempotency key]
+    ACTION[Perform Airtable action]
+    AUDIT_DEC{Record audit?}
+    AUDIT[Record audit]
+  end
+
+  subgraph Ops [Ops]
+    direction TB
+    NOTIFY_OPS[Notify ops]
+    RETRY[Retry logic]
+  end
+
+  %% Main flow
+  S_TRIGGER --> EXTRACT
+  EXTRACT --> GEN_CORR
+  GEN_CORR --> DEC_AIR
+  EXTRACT --> DEC_AIR
+
+  DEC_AIR -- No --> EXTRACT_REPLY{Casual conversation}
+  EXTRACT_REPLY -- yes --> S_REPLY_SUCCESS
+  EXTRACT_REPLY -- no --> S_REPLY_NEEDMORE
+
+  DEC_AIR -- Yes --> VALIDATE
+  VALIDATE --> DEC_VALID
+  DEC_VALID -- No --> S_REPLY_NEEDMORE
+  DEC_VALID -- Yes --> CHECK_MISSING
+
+  CHECK_MISSING -- Yes --> FETCH
+  FETCH --> MERGE
+  MERGE --> VALIDATE2[Re-validate merged data]
+  VALIDATE2 --> DEC_VALID2{Valid now}
+  DEC_VALID2 -- No --> S_REPLY_NEEDMORE
+  DEC_VALID2 -- Yes --> GEN_IDEMP
+
+  CHECK_MISSING -- No --> GEN_IDEMP
+
+  GEN_IDEMP --> ACTION
+
+  ACTION --> ACTION_RESULT{Action succeeded}
+  ACTION_RESULT -- Yes --> AUDIT_DEC
+  ACTION_RESULT -- Yes --> S_REPLY_SUCCESS
+  ACTION_RESULT -- No --> RETRY
+
+  AUDIT_DEC -- yes --> AUDIT
+  AUDIT_DEC -- no --> ACTION_DONE[Done]
+
+  AUDIT --> ACTION_DONE
+  ACTION_DONE --> S_REPLY_SUCCESS
+
+  RETRY -- Exhausted --> NOTIFY_OPS
+  RETRY -- Retry OK --> ACTION
+
+  %% Error shortcuts
+  VALIDATE2 -- error --> NOTIFY_OPS
+  ACTION -- error --> NOTIFY_OPS
+  EXTRACT -- error --> NOTIFY_OPS
+
+  %% Styling
+  style U1 fill:#e8f4ff
+  style S_TRIGGER fill:#e8f4ff
+  style EXTRACT fill:#fff7e6
+  style GEN_CORR fill:#fff7e6
+  style VALIDATE fill:#fff7e6
+  style FETCH fill:#e6fff0
+  style MERGE fill:#e6fff0
+  style ACTION fill:#f0f6ff
+  style AUDIT fill:#f7f7f7
+  style NOTIFY_OPS fill:#ffe6e6
+  style RETRY fill:#fff3e6
+  classDef decision fill:#fff,stroke:#333
+
+  class DEC_AIR,DEC_VALID,CHECK_MISSING,DEC_VALID2,ACTION_RESULT,AUDIT_DEC decision

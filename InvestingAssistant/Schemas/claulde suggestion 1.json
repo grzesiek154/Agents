@@ -1,0 +1,211 @@
+{
+  "name": "OpenAI Airtable Query",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "question",
+              "value": "What bases do I have?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Manual Input",
+      "type": "n8n-nodes-base.set",
+      "position": [240, 300],
+      "typeVersion": 3.3,
+      "notes": "Edit the question here to test"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4-turbo\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are an AI assistant helping users query their Airtable databases. You have access to tools for listing bases and records. When asked about Airtable data, use the appropriate tool. Be clear and helpful.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.question }}\"\n    }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"list_airtable_bases\",\n        \"description\": \"List all accessible Airtable bases\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": {},\n          \"required\": []\n        }\n      }\n    },\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"list_airtable_records\",\n        \"description\": \"List records from an Airtable table\",\n        \"parameters\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"base_id\": {\n              \"type\": \"string\",\n              \"description\": \"The Airtable base ID (e.g., appXXXXXXXXXXXXXX)\"\n            },\n            \"table_id\": {\n              \"type\": \"string\",\n              \"description\": \"The table name\"\n            },\n            \"max_records\": {\n              \"type\": \"number\",\n              \"description\": \"Max records to return (default 10)\"\n            }\n          },\n          \"required\": [\"base_id\", \"table_id\"]\n        }\n      }\n    }\n  ],\n  \"tool_choice\": \"auto\"\n}",
+        "options": {}
+      },
+      "name": "Call OpenAI with Tools",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [460, 300],
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      },
+      "notes": "Calls GPT-4 with Airtable tools"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse OpenAI response\nconst response = $input.item.json;\nconst message = response.choices?.[0]?.message;\nconst toolCalls = message?.tool_calls;\n\nif (toolCalls && toolCalls.length > 0) {\n  const toolCall = toolCalls[0];\n  \n  return {\n    json: {\n      uses_tool: true,\n      tool_name: toolCall.function.name,\n      tool_input: JSON.parse(toolCall.function.arguments),\n      tool_call_id: toolCall.id\n    }\n  };\n} else {\n  return {\n    json: {\n      uses_tool: false,\n      direct_response: message?.content || 'No response'\n    }\n  };\n}"
+      },
+      "name": "Parse OpenAI Response",
+      "type": "n8n-nodes-base.code",
+      "position": [680, 300],
+      "typeVersion": 2,
+      "notes": "Extract tool call info"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.uses_tool }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Check if Tool Used",
+      "type": "n8n-nodes-base.if",
+      "position": [900, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.tool_name }}",
+              "operation": "equals",
+              "value2": "list_airtable_bases"
+            }
+          ]
+        }
+      },
+      "name": "Route by Tool",
+      "type": "n8n-nodes-base.switch",
+      "position": [1120, 200],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "operation": "bases",
+        "options": {}
+      },
+      "name": "Airtable List Bases",
+      "type": "n8n-nodes-base.airtable",
+      "position": [1340, 100],
+      "typeVersion": 2,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_WITH_YOUR_AIRTABLE_CREDENTIAL_ID",
+          "name": "My Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "list",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('Parse OpenAI Response').item.json.tool_input.base_id }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $('Parse OpenAI Response').item.json.tool_input.table_id }}",
+          "mode": "id"
+        },
+        "options": {
+          "maxRecords": "={{ $('Parse OpenAI Response').item.json.tool_input.max_records || 10 }}"
+        }
+      },
+      "name": "Airtable List Records",
+      "type": "n8n-nodes-base.airtable",
+      "position": [1340, 200],
+      "typeVersion": 2,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_WITH_YOUR_AIRTABLE_CREDENTIAL_ID",
+          "name": "My Airtable"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format results nicely\nconst items = $input.all();\nconst toolName = $('Parse OpenAI Response').item.json.tool_name;\n\nif (toolName === 'list_airtable_bases') {\n  const bases = items.map(item => ({\n    id: item.json.id,\n    name: item.json.name\n  }));\n  \n  return {\n    json: {\n      result: `Found ${bases.length} bases:\\n` + \n              bases.map(b => `- ${b.name} (${b.id})`).join('\\n')\n    }\n  };\n}\n\nif (toolName === 'list_airtable_records') {\n  const records = items.map(item => ({\n    id: item.json.id,\n    fields: item.json.fields\n  }));\n  \n  return {\n    json: {\n      result: `Found ${records.length} records`,\n      records: records\n    }\n  };\n}\n\nreturn { json: { result: 'Unknown action' } };"
+      },
+      "name": "Format Result",
+      "type": "n8n-nodes-base.code",
+      "position": [1560, 200],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "response",
+              "value": "={{ $json.direct_response }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Direct Response",
+      "type": "n8n-nodes-base.set",
+      "position": [1120, 400],
+      "typeVersion": 3.3
+    }
+  ],
+  "connections": {
+    "Manual Input": {
+      "main": [[{"node": "Call OpenAI with Tools", "type": "main", "index": 0}]]
+    },
+    "Call OpenAI with Tools": {
+      "main": [[{"node": "Parse OpenAI Response", "type": "main", "index": 0}]]
+    },
+    "Parse OpenAI Response": {
+      "main": [[{"node": "Check if Tool Used", "type": "main", "index": 0}]]
+    },
+    "Check if Tool Used": {
+      "main": [
+        [{"node": "Route by Tool", "type": "main", "index": 0}],
+        [{"node": "Direct Response", "type": "main", "index": 0}]
+      ]
+    },
+    "Route by Tool": {
+      "main": [
+        [{"node": "Airtable List Bases", "type": "main", "index": 0}],
+        [{"node": "Airtable List Records", "type": "main", "index": 0}]
+      ]
+    },
+    "Airtable List Bases": {
+      "main": [[{"node": "Format Result", "type": "main", "index": 0}]]
+    },
+    "Airtable List Records": {
+      "main": [[{"node": "Format Result", "type": "main", "index": 0}]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "1"
+}
