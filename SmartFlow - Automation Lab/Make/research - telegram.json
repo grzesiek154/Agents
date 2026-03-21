@@ -1,0 +1,268 @@
+{
+  "name": "Portfolio Offers - Telegram to Airtable",
+  "flow": [
+    {
+      "id": 1,
+      "module": "telegram:WatchUpdates",
+      "version": 1,
+      "parameters": {
+        "__IMTHOOK__": 3783883
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "parameters": {
+            "__IMTHOOK__": {
+              "label": "SmartFlow Telegram Bot - Offers"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:transformTextToStructuredData",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 9809366
+      },
+      "mapper": {
+        "model": "gpt-4o",
+        "prompt": "Extract freelance job offer information from the provided text. Identify the job title, description, source platform (Useme, Upwork, Facebook, or Other), any URL mentioned, service category (E-commerce Automation, AI Automation, Website Development, Data Analysis, Process Optimization, or Other), and any additional notes or observations.",
+        "rawText": "{{1.message.text}}",
+        "parameters": [
+          {
+            "name": "jobTitle",
+            "type": "string",
+            "isRequired": false,
+            "description": "The title or name of the job/project offer"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "isRequired": false,
+            "description": "Full detailed description of the job requirements, expectations, and deliverables"
+          },
+          {
+            "name": "sourcePlatform",
+            "type": "string",
+            "isRequired": true,
+            "description": "Where this offer came from - must be one of: Useme, Upwork, Facebook, or Other"
+          },
+          {
+            "name": "offerUrl",
+            "type": "string",
+            "isRequired": false,
+            "description": "Any URL or web link mentioned in the offer text"
+          },
+          {
+            "name": "serviceCategory",
+            "type": "string",
+            "isRequired": false,
+            "description": "Type of service needed: E-commerce Automation, AI Automation, Website Development, Data Analysis, Process Optimization, or Other"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "isRequired": false,
+            "description": "Additional relevant information, observations, or your initial thoughts about this offer"
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "gpt-4o"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "My OpenAI connection",
+              "data": {
+                "scoped": "true",
+                "connection": "openai-gpt-3"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "json:CreateJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": {
+          "notes": "{{2.notes}}",
+          "jobTitle": "{{2.jobTitle}}",
+          "offerUrl": "{{2.offerUrl}}",
+          "description": "{{2.description}}",
+          "sourcePlatform": "{{2.sourcePlatform}}",
+          "serviceCategory": "{{2.serviceCategory}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{3.json}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "airtable:ActionCreateRecord",
+      "version": 3,
+      "parameters": {
+        "__IMTCONN__": 13494574
+      },
+      "mapper": {
+        "base": "appVxBcAyNYIxSBn0",
+        "table": "tbl6C2rfl75XQCwk3",
+        "record": {
+          "fld4LVMgyNoWEsFCr": "{{4.json.description}}",
+          "fldAE4NRGEkSfS1Aw": "{{now}}",
+          "fldYMNkTSUOOXKD1j": "{{4.json.jobTitle}}",
+          "fldtSkcWePQTFhrrX": "{{4.json.serviceCategory}}",
+          "flduHN11yUUkskD5j": "{{4.json.offerUrl}}",
+          "flduaX5eISls9yWKM": "{{4.json.notes}}",
+          "fldz5J1Xu777rJdM2": "{{4.json.sourcePlatform}}"
+        },
+        "typecast": false,
+        "useColumnId": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "base": {
+              "label": "Freelance Market Research"
+            },
+            "table": {
+              "label": "Offers"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "SmartFlow - AirTable",
+              "data": {
+                "scoped": "true",
+                "connection": "airtable2"
+              }
+            }
+          }
+        }
+      },
+      "filter": {
+        "name": "Data Validation ✅",
+        "conditions": [
+          [
+            {
+              "a": "{{length(4.json.jobTitle)}}",
+              "b": "2",
+              "o": "number:greaterthan"
+            },
+            {
+              "a": "{{length(4.json.description)}}",
+              "b": "10",
+              "o": "number:greaterthan"
+            },
+            {
+              "a": "{{length(4.json.sourcePlatform)}}",
+              "b": "0",
+              "o": "number:greaterthan"
+            },
+            {
+              "a": "{{length(4.json.serviceCategory)}}",
+              "b": "0",
+              "o": "number:greaterthan"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "module": "telegram:SendReplyMessage",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 13518331
+      },
+      "mapper": {
+        "text": "✅ Offer saved successfully!\n\n📋 Title: {{4.json.jobTitle}}\n🌐 Platform: {{4.json.sourcePlatform}}\n📂 Category: {{4.json.serviceCategory}}\n🆔 Record ID: {{5.id}}",
+        "chatId": "{{1.message.chat.id}}",
+        "method": "sendMessage"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "method": {
+              "mode": "chose",
+              "label": "Send a Message"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "SmartFlow",
+              "data": {
+                "scoped": "true",
+                "connection": "telegram"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false,
+      "slots": 2,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

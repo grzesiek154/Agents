@@ -1,0 +1,358 @@
+{
+  "name": "Portfolio Offers - Webhook to Airtable",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 3772591,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "parameters": {
+            "hook": {
+              "label": "Portfolio Offers Webhook"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook",
+            "label": "Webhook",
+            "required": true
+          },
+          {
+            "name": "maxResults",
+            "type": "number",
+            "label": "Maximum number of results"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:transformTextToStructuredData",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": 9809366
+      },
+      "mapper": {
+        "model": "gpt-4o",
+        "rawText": "{{1.offerText}}",
+        "prompt": "Extract freelance job offer information from the provided text. Identify the job title, description, source platform (Useme, Upwork, Facebook, or Other), any URL mentioned, service category (E-commerce Automation, AI Automation, Website Development, Data Analysis, Process Optimization, or Other), and any additional notes or observations.",
+        "parameters": [
+          {
+            "name": "jobTitle",
+            "type": "string",
+            "description": "The title or name of the job/project offer",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Full detailed description of the job requirements, expectations, and deliverables",
+            "required": true
+          },
+          {
+            "name": "sourcePlatform",
+            "type": "string",
+            "description": "Where this offer came from - must be one of: Useme, Upwork, Facebook, or Other",
+            "required": true,
+            "enum": ["Useme", "Upwork", "Facebook", "Other"]
+          },
+          {
+            "name": "offerUrl",
+            "type": "string",
+            "description": "Any URL or web link mentioned in the offer text"
+          },
+          {
+            "name": "serviceCategory",
+            "type": "string",
+            "description": "Type of service needed: E-commerce Automation, AI Automation, Website Development, Data Analysis, Process Optimization, or Other",
+            "required": true
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Additional relevant information, observations, or your initial thoughts about this offer"
+          }
+        ],
+        "objectDefinitions": []
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "GPT-4o"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "My OpenAI connection",
+              "data": {
+                "scoped": "true",
+                "connection": "openai-gpt-3"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:openai-gpt-3",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "model",
+            "type": "select",
+            "label": "Model",
+            "required": true
+          },
+          {
+            "name": "rawText",
+            "type": "text",
+            "label": "Text to Parse",
+            "required": true
+          },
+          {
+            "name": "prompt",
+            "type": "text",
+            "label": "Prompt",
+            "required": true
+          },
+          {
+            "name": "parameters",
+            "type": "array",
+            "label": "Structured Data Definition",
+            "required": true
+          },
+          {
+            "name": "objectDefinitions",
+            "type": "array",
+            "label": "Object Definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "airtable:ActionCreateRecord",
+      "version": 3,
+      "parameters": {
+        "__IMTCONN__": 13494574,
+        "typecast": true,
+        "useColumnId": true
+      },
+      "mapper": {
+        "base": "appVxBcAyNYIxSBn0",
+        "table": "tbl6C2rfl75XQCwk3",
+        "record": {
+          "fldYMNkTSUOOXKD1j": "{{2.jobTitle}}",
+          "fldAE4NRGEkSfS1Aw": "{{now}}",
+          "fld4LVMgyNoWEsFCr": "{{2.description}}",
+          "fldz5J1Xu777rJdM2": "{{2.sourcePlatform}}",
+          "flduaX5eISls9yWKM": "{{2.notes}}",
+          "flduHN11yUUkskD5j": "{{2.offerUrl}}",
+          "fldtSkcWePQTFhrrX": "{{2.serviceCategory}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "base": {
+              "mode": "chose",
+              "label": "Freelance Market Research"
+            },
+            "table": {
+              "mode": "chose",
+              "label": "Offers"
+            },
+            "record": {
+              "nested": {
+                "fldYMNkTSUOOXKD1j": {
+                  "mode": "chose",
+                  "label": "Name"
+                },
+                "fldAE4NRGEkSfS1Aw": {
+                  "mode": "chose",
+                  "label": "Date"
+                },
+                "fld4LVMgyNoWEsFCr": {
+                  "mode": "chose",
+                  "label": "Job Title and Description"
+                },
+                "fldz5J1Xu777rJdM2": {
+                  "mode": "chose",
+                  "label": "Source Platform"
+                },
+                "flduaX5eISls9yWKM": {
+                  "mode": "chose",
+                  "label": "Notes"
+                },
+                "flduHN11yUUkskD5j": {
+                  "mode": "chose",
+                  "label": "Offer URL"
+                },
+                "fldtSkcWePQTFhrrX": {
+                  "mode": "chose",
+                  "label": "Service Category"
+                }
+              }
+            },
+            "typecast": {
+              "mode": "chose",
+              "label": "Yes"
+            },
+            "useColumnId": {
+              "mode": "chose",
+              "label": "Yes"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "SmartFlow - AirTable",
+              "data": {
+                "scoped": "true",
+                "connection": "airtable2"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:airtable3,airtable2",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "base",
+            "type": "select",
+            "label": "Base",
+            "required": true
+          },
+          {
+            "name": "table",
+            "type": "select",
+            "label": "Table",
+            "required": true
+          },
+          {
+            "name": "typecast",
+            "type": "boolean",
+            "label": "Smart links",
+            "required": true
+          },
+          {
+            "name": "useColumnId",
+            "type": "boolean",
+            "label": "Use Column ID",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "status": "200",
+        "body": "✅ Offer saved successfully to Airtable!\n\nRecord Details:\n- Title: {{2.jobTitle}}\n- Platform: {{2.sourcePlatform}}\n- Category: {{2.serviceCategory}}\n- Airtable Record ID: {{3.id}}",
+        "headers": []
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "headers": {
+              "mode": "chose",
+              "items": []
+            }
+          }
+        },
+        "expect": [
+          {
+            "name": "status",
+            "type": "uinteger",
+            "label": "Status",
+            "required": true,
+            "validate": {
+              "min": 100
+            }
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "label": "Body"
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key",
+                "required": true
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value",
+                "required": true
+              }
+            ],
+            "type": "array",
+            "label": "Custom headers"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": 2,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu2.make.com"
+  }
+}

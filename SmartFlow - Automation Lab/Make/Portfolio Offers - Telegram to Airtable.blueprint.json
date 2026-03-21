@@ -1,0 +1,874 @@
+{
+    "name": "Portfolio Offers - Telegram to Airtable",
+    "flow": [
+        {
+            "id": 1,
+            "module": "telegram:WatchUpdates",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 3783883
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "data": {
+                                "editable": "false"
+                            },
+                            "label": "SmartFlow Telegram Bot - Offers"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:telegramapi",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "module": "openai-gpt-3:transformTextToStructuredData",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 9809366
+            },
+            "mapper": {
+                "model": "gpt-4o",
+                "prompt": "You are an expert at analyzing freelance job offers for market research purposes.\n\nYour task: Extract structured information from the job offer text to help understand market trends and build a relevant portfolio.\n\n## EXTRACTION RULES:\n\n1. **Job Title**: \n   - If explicitly stated, use it\n   - If not stated, CREATE a clear, descriptive title based on the work description (e.g., \"Logo Design for Tech Startup\", \"E-commerce Store Setup\", \"AI Chatbot Development\")\n   - Keep it concise (3-8 words)\n\n2. **Description**: \n   - Provide a clear 2-3 sentence summary of what work is requested\n   - Focus on deliverables and requirements\n   - Be specific about the scope\n\n3. **Source Platform**: Must be one of: Useme, Upwork, Facebook, Other\n\n4. **Offer URL**: \n   - Extract any URL mentioned in the text\n   - If no URL found, return \"Not provided\"\n\n5. **Service Category**: Choose the PRIMARY category that best fits:\n   - E-commerce Automation (inventory sync, order processing, ERP/CRM integrations, data flows)\n   - AI Automation (chatbots, AI agents, LLM integrations, machine learning workflows)\n   - Website Development (building/designing websites, landing pages, e-commerce sites)\n   - Data Analysis (analytics, dashboards, reporting, BI tools, visualization)\n   - Process Optimization (workflow automation, system integrations, no-code/low-code solutions)\n   - Other (only if none above fit)\n\n6. **AI Technologies**: \n   - List ALL AI-related technologies, tools, or concepts mentioned\n   - Examples: ChatGPT, Claude, GPT-4, OpenAI API, Anthropic, Google Gemini, LangChain, LlamaIndex, vector databases, machine learning, NLP, computer vision, AI agents, RAG systems\n   - Also include: Make.com AI features, n8n AI nodes, Zapier AI\n   - Format as comma-separated: \"ChatGPT, OpenAI API, LangChain\"\n   - If NO AI technologies mentioned, return \"None\"\n\n7. **Notes** (VERY IMPORTANT for market analysis):\n   - Extract KEY INSIGHTS that help understand the market opportunity\n   - Include: Budget hints, timeline/urgency, client type, technical requirements, portfolio relevance\n   - Identify: What skills/tools are needed? Is this a common request type? Any red flags?\n   - Focus on information useful for deciding if this represents a good market opportunity\n   - Be analytical and strategic, not just descriptive\n   - Example: \"Budget flexible, urgent need. Requires Shopify + custom API integration. High demand area - many similar requests. Good portfolio piece for e-commerce automation.\"\n\n## OUTPUT FORMAT:\nYou must provide ALL fields. Never leave fields empty or missing.\n\n- jobTitle: [Always provide - create one if not explicitly stated]\n- description: [2-3 sentence summary]\n- sourcePlatform: [Useme/Upwork/Facebook/Other]\n- offerUrl: [URL or \"Not provided\"]\n- serviceCategory: [One category only]\n- aiTechnologies: [Comma-separated list or \"None\"]\n- notes: [Strategic analysis for portfolio building - at least 2-3 sentences]",
+                "rawText": "{{1.message.text}}",
+                "parameters": [
+                    {
+                        "name": "jobTitle",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Job title - either from text or created based on context. Always provide this field."
+                    },
+                    {
+                        "name": "description",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Clear 2-3 sentence summary of the work requested"
+                    },
+                    {
+                        "name": "sourcePlatform",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Must be one of: Useme, Upwork, Facebook, or Other"
+                    },
+                    {
+                        "name": "offerUrl",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "URL from the text, or 'Not provided' if none found"
+                    },
+                    {
+                        "name": "serviceCategory",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Primary service category: E-commerce Automation, AI Automation, Website Development, Data Analysis, Process Optimization, or Other"
+                    },
+                    {
+                        "name": "aiTechnologies",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Comma-separated list of AI technologies mentioned, or 'None' if no AI technologies found"
+                    },
+                    {
+                        "name": "notes",
+                        "type": "string",
+                        "isRequired": true,
+                        "description": "Strategic analysis with key insights: budget, timeline, requirements, market opportunity assessment, portfolio relevance. Always provide at least 2-3 sentences."
+                    }
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "mode": "chose",
+                            "label": "gpt-4o"
+                        },
+                        "parameters": {
+                            "mode": "chose",
+                            "items": [
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                },
+                                {
+                                    "type": {
+                                        "mode": "chose",
+                                        "label": "Text"
+                                    },
+                                    "isRequired": {
+                                        "mode": "chose"
+                                    },
+                                    "valueExamples": {
+                                        "mode": "chose"
+                                    }
+                                }
+                            ]
+                        },
+                        "objectDefinitions": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "openai-gpt-3"
+                            },
+                            "label": "My OpenAI connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:openai-gpt-3",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    },
+                    {
+                        "name": "rawText",
+                        "type": "text",
+                        "label": "Text to Parse",
+                        "required": true
+                    },
+                    {
+                        "name": "prompt",
+                        "type": "text",
+                        "label": "Prompt",
+                        "required": true
+                    },
+                    {
+                        "name": "parameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [],
+                            "type": "collection",
+                            "label": "Data Definition"
+                        },
+                        "type": "array",
+                        "label": "Structured Data Definition",
+                        "required": true
+                    },
+                    {
+                        "name": "objectDefinitions",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Object Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "description",
+                                    "type": "text",
+                                    "label": "Description",
+                                    "required": true
+                                },
+                                {
+                                    "name": "properties",
+                                    "spec": {
+                                        "spec": [],
+                                        "type": "collection",
+                                        "label": "Property"
+                                    },
+                                    "type": "array",
+                                    "label": "Properties",
+                                    "labels": {
+                                        "add": "Add property"
+                                    },
+                                    "required": true
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Object Definition"
+                        },
+                        "type": "array",
+                        "label": "Object Definitions"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "jobTitle",
+                        "type": "text"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text"
+                    },
+                    {
+                        "name": "sourcePlatform",
+                        "type": "text"
+                    },
+                    {
+                        "name": "offerUrl",
+                        "type": "text"
+                    },
+                    {
+                        "name": "serviceCategory",
+                        "type": "text"
+                    },
+                    {
+                        "name": "aiTechnologies",
+                        "type": "text"
+                    },
+                    {
+                        "name": "notes",
+                        "type": "text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "json:CreateJSON",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "json": {
+                    "notes": "{{2.notes}}",
+                    "jobTitle": "{{2.jobTitle}}",
+                    "offerUrl": "{{2.offerUrl}}",
+                    "description": "{{2.description}}",
+                    "aiTechnologies": "{{2.aiTechnologies}}",
+                    "sourcePlatform": "{{2.sourcePlatform}}",
+                    "serviceCategory": "{{2.serviceCategory}}"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                }
+            }
+        },
+        {
+            "id": 4,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "json": "{{3.json}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                }
+            }
+        },
+        {
+            "id": 5,
+            "module": "airtable:ActionCreateRecord",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 13494574
+            },
+            "filter": {
+                "name": "Data Validation ✅",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{length(4.json.jobTitle)}}",
+                            "b": "2",
+                            "o": "number:greater"
+                        },
+                        {
+                            "a": "{{length(4.json.description)}}",
+                            "b": "10",
+                            "o": "number:greater"
+                        },
+                        {
+                            "a": "{{length(4.json.serviceCategory)}}",
+                            "b": "0",
+                            "o": "number:greater"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "base": "appVxBcAyNYIxSBn0",
+                "table": "tbl6C2rfl75XQCwk3",
+                "record": {
+                    "fld4LVMgyNoWEsFCr": "{{4.json.description}}",
+                    "fldAE4NRGEkSfS1Aw": "{{formatDate(now; \"MM/DD/YYYY\")}}",
+                    "fldYMNkTSUOOXKD1j": "{{4.json.jobTitle}}",
+                    "fldeRKtlloqYLBfVp": "{{split(4.json.aiTechnologies; \",\")}}",
+                    "fldtSkcWePQTFhrrX": "{{4.json.serviceCategory}}",
+                    "flduHN11yUUkskD5j": "{{4.json.offerUrl}}",
+                    "flduaX5eISls9yWKM": "{{4.json.notes}}",
+                    "fldz5J1Xu777rJdM2": "{{4.json.sourcePlatform}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "Freelance Market Research"
+                        },
+                        "table": {
+                            "label": "Offers",
+                            "nested": [
+                                {
+                                    "name": "record",
+                                    "spec": [
+                                        {
+                                            "name": "fldYMNkTSUOOXKD1j",
+                                            "type": "text",
+                                            "label": "Name"
+                                        },
+                                        {
+                                            "name": "fldAE4NRGEkSfS1Aw",
+                                            "time": false,
+                                            "type": "date",
+                                            "label": "Date"
+                                        },
+                                        {
+                                            "name": "fldG8Fi649A1TgCSR",
+                                            "spec": [
+                                                {
+                                                    "help": "Airtable will download the file at the given url and keep its own copy of it.",
+                                                    "name": "url",
+                                                    "type": "text",
+                                                    "label": "File URL"
+                                                },
+                                                {
+                                                    "help": "If empty, Airtable will generate the name automatically.",
+                                                    "name": "filename",
+                                                    "type": "filename",
+                                                    "label": "File name"
+                                                }
+                                            ],
+                                            "type": "array",
+                                            "label": "Offer Link or Screenshot",
+                                            "editable": true
+                                        },
+                                        {
+                                            "name": "fld4LVMgyNoWEsFCr",
+                                            "type": "text",
+                                            "label": "Job Title and Description",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "mode": "edit",
+                                            "name": "fldz5J1Xu777rJdM2",
+                                            "type": "select",
+                                            "label": "Source Platform",
+                                            "dynamic": true,
+                                            "options": [
+                                                {
+                                                    "label": "Useme",
+                                                    "value": "Useme"
+                                                },
+                                                {
+                                                    "label": "Upwork",
+                                                    "value": "Upwork"
+                                                },
+                                                {
+                                                    "label": "Facebook",
+                                                    "value": "Facebook"
+                                                },
+                                                {
+                                                    "label": "Oferteo",
+                                                    "value": "Oferteo"
+                                                },
+                                                {
+                                                    "label": "Other",
+                                                    "value": "Other"
+                                                }
+                                            ],
+                                            "validate": false
+                                        },
+                                        {
+                                            "name": "flduaX5eISls9yWKM",
+                                            "type": "text",
+                                            "label": "Notes",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "flduHN11yUUkskD5j",
+                                            "type": "text",
+                                            "label": "Offer URL"
+                                        },
+                                        {
+                                            "name": "fldtSkcWePQTFhrrX",
+                                            "type": "text",
+                                            "label": "Service Category",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "fldeRKtlloqYLBfVp",
+                                            "type": "array",
+                                            "label": "Technologies Mentioned (AI)"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                }
+                            ]
+                        },
+                        "record": {
+                            "nested": {
+                                "fldG8Fi649A1TgCSR": {
+                                    "mode": "chose"
+                                },
+                                "fldz5J1Xu777rJdM2": {
+                                    "mode": "edit"
+                                }
+                            }
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable2"
+                            },
+                            "label": "SmartFlow - AirTable"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldYMNkTSUOOXKD1j",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "fldAE4NRGEkSfS1Aw",
+                                "time": false,
+                                "type": "date",
+                                "label": "Date"
+                            },
+                            {
+                                "name": "fldG8Fi649A1TgCSR",
+                                "spec": [
+                                    {
+                                        "name": "url",
+                                        "type": "text",
+                                        "label": "File URL"
+                                    },
+                                    {
+                                        "name": "filename",
+                                        "type": "filename",
+                                        "label": "File name"
+                                    }
+                                ],
+                                "type": "array",
+                                "label": "Offer Link or Screenshot"
+                            },
+                            {
+                                "name": "fld4LVMgyNoWEsFCr",
+                                "type": "text",
+                                "label": "Job Title and Description"
+                            },
+                            {
+                                "mode": "edit",
+                                "name": "fldz5J1Xu777rJdM2",
+                                "type": "select",
+                                "label": "Source Platform"
+                            },
+                            {
+                                "name": "flduaX5eISls9yWKM",
+                                "type": "text",
+                                "label": "Notes"
+                            },
+                            {
+                                "name": "flduHN11yUUkskD5j",
+                                "type": "text",
+                                "label": "Offer URL"
+                            },
+                            {
+                                "name": "fldtSkcWePQTFhrrX",
+                                "type": "text",
+                                "label": "Service Category"
+                            },
+                            {
+                                "name": "fldeRKtlloqYLBfVp",
+                                "type": "array",
+                                "label": "Technologies Mentioned (AI)"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Name",
+                        "type": "text",
+                        "label": "Name"
+                    },
+                    {
+                        "name": "Date",
+                        "time": false,
+                        "type": "date",
+                        "label": "Date"
+                    },
+                    {
+                        "name": "Offer Link or Screenshot",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "width",
+                                "type": "uinteger",
+                                "label": "Width"
+                            },
+                            {
+                                "name": "height",
+                                "type": "uinteger",
+                                "label": "Height"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "filename",
+                                "type": "filename",
+                                "label": "File name"
+                            },
+                            {
+                                "name": "size",
+                                "type": "uinteger",
+                                "label": "Size"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "MIME type"
+                            },
+                            {
+                                "name": "thumbnails",
+                                "spec": [
+                                    {
+                                        "name": "small",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Small"
+                                    },
+                                    {
+                                        "name": "large",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Large"
+                                    },
+                                    {
+                                        "name": "full",
+                                        "spec": [
+                                            {
+                                                "name": "url",
+                                                "type": "url",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "name": "width",
+                                                "type": "uinteger",
+                                                "label": "Width"
+                                            },
+                                            {
+                                                "name": "height",
+                                                "type": "uinteger",
+                                                "label": "Height"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Full"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Thumbnails"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Offer Link or Screenshot"
+                    },
+                    {
+                        "name": "Job Title and Description",
+                        "type": "text",
+                        "label": "Job Title and Description",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Source Platform",
+                        "type": "text",
+                        "label": "Source Platform"
+                    },
+                    {
+                        "name": "Notes",
+                        "type": "text",
+                        "label": "Notes",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Offer URL",
+                        "type": "text",
+                        "label": "Offer URL"
+                    },
+                    {
+                        "name": "Offer Date (Year-Month)",
+                        "type": "text",
+                        "label": "Offer Date (Year-Month)"
+                    },
+                    {
+                        "name": "Service Category",
+                        "type": "text",
+                        "label": "Service Category",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Technologies Mentioned (AI)",
+                        "type": "array",
+                        "label": "Technologies Mentioned (AI)"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "telegram:SendReplyMessage",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 13518331
+            },
+            "mapper": {
+                "text": "✅ Offer saved successfully!\n\n📋 Title: {{4.json.jobTitle}}\n🌐 Platform: {{4.json.sourcePlatform}}\n📂 Category: {{4.json.serviceCategory}}\n🤖 AI Tech: {{4.json.aiTechnologies}}\n🆔 Record ID: {{5.id}}",
+                "chatId": "{{1.message.chat.id}}",
+                "method": "sendMessage"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "method": {
+                            "mode": "chose",
+                            "label": "Send a Message"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "telegram"
+                            },
+                            "label": "SmartFlow"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": 2,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu2.make.com",
+        "notes": []
+    }
+}

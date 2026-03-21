@@ -1,0 +1,523 @@
+{
+  "name": "Portfolio Offers - Webhook with Dynamic Tech Options",
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "hook": 3772591,
+        "maxResults": 1
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "url": "https://api.airtable.com/v0/meta/bases/appVxBcAyNYIxSBn0/tables",
+        "method": "get",
+        "headers": [],
+        "qs": []
+      },
+      "module": "http:ActionSendData",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 200,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "qs": {
+              "mode": "chose"
+            },
+            "method": {
+              "mode": "chose",
+              "label": "GET"
+            },
+            "headers": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "airtable2"
+              },
+              "label": "SmartFlow - AirTable"
+            }
+          }
+        },
+        "expect": [
+          {
+            "name": "url",
+            "type": "url",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "get",
+                "post",
+                "put",
+                "patch",
+                "delete",
+                "options"
+              ]
+            }
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name",
+                "required": true
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Headers"
+          },
+          {
+            "name": "qs",
+            "spec": [
+              {
+                "name": "name",
+                "type": "text",
+                "label": "Name",
+                "required": true
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Query String"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:airtable3,airtable2",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13494574
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "name": "availableTechOptions",
+        "value": "{{join(map(get(get(filter(2.data.tables; id; tbl6C2rfl75XQCwk3); 1); fields); if(id = \"fldeRKtlloqYLBfVp\"; options.choices[].name; emptyarray)); \", \")}}"
+      },
+      "module": "builtin:SetVariable",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 400,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "scope": {
+              "label": "One cycle"
+            }
+          }
+        },
+        "expect": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Variable name",
+            "required": true
+          },
+          {
+            "name": "scope",
+            "type": "select",
+            "label": "Variable lifetime",
+            "required": true,
+            "validate": {
+              "enum": [
+                "roundtrip",
+                "execution"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "type": "any",
+            "label": "Variable value"
+          }
+        ]
+      },
+      "parameters": {
+        "scope": "roundtrip"
+      }
+    },
+    {
+      "id": 4,
+      "mapper": {
+        "model": "gpt-4o",
+        "prompt": "You are an expert at analyzing freelance job offers for market research purposes.\nYour task: Extract structured information from the job offer text to help understand market trends and build a relevant portfolio.\n\nAVAILABLE TECHNOLOGY OPTIONS:\n{{3.availableTechOptions}}\n\nEXTRACTION RULES:\n\n1. Job Title:\n   - If explicitly stated, use it\n   - If not stated, CREATE a clear, descriptive title based on the work description\n   - Keep it concise (3-8 words)\n\n2. Description:\n   - Provide a clear 2-3 sentence summary of what work is requested\n   - Focus on deliverables and requirements\n   - Be specific about the scope\n\n3. Source Platform: Must be one of: Useme, Upwork, Facebook, Other\n\n4. Offer URL:\n   - Extract any URL mentioned in the text\n   - If no URL found, return \"Not provided\"\n\n5. Service Category: Choose the PRIMARY category that best fits:\n   - E-commerce Automation\n   - AI Automation\n   - Website Development\n   - Data Analysis\n   - Process Optimization\n   - Other\n\n6. **Technologies Mentioned** (CRITICAL - USE EXACT MATCHES):\n   - ONLY use technology names from the AVAILABLE TECHNOLOGY OPTIONS list above\n   - Match technologies to the closest option from the list\n   - Common mappings:\n     * \"Make\" or \"Integromat\" → use \"make.com\"\n     * \"Zapier\" → use \"zappier\"\n     * \"GPT\" or \"Chat GPT\" → use \"ChatGPT\"\n     * \"Mongo\" → use \"MongoDB\"\n     * \"Postgres\" → use \"PostgreSQL\"\n   - If a technology is mentioned but NO close match exists in the list, SKIP it\n   - Format as comma-separated: \"Python, make.com, ChatGPT\"\n   - If NO technologies mentioned, return \"None\"\n\n7. Notes (IMPORTANT for market analysis):\n   - Extract KEY INSIGHTS\n   - Include: Budget hints, timeline/urgency, client type, technical requirements\n   - Be analytical and strategic\n\nOUTPUT FORMAT:\nYou must provide ALL fields. Never leave fields empty or missing.\n\njobTitle: [Always provide]\ndescription: [2-3 sentence summary]\nsourcePlatform: [Useme/Upwork/Facebook/Other]\nofferUrl: [URL or \"Not provided\"]\nserviceCategory: [One category only]\ntechnologies: [Comma-separated list using ONLY names from available options, or \"None\"]\nnotes: [Strategic analysis - at least 2-3 sentences]",
+        "rawText": "{{1.offerText}}",
+        "parameters": [
+          {
+            "name": "jobTitle",
+            "type": "string",
+            "isRequired": true,
+            "description": "Job title - either from text or created based on context"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "isRequired": true,
+            "description": "Clear 2-3 sentence summary"
+          },
+          {
+            "name": "sourcePlatform",
+            "type": "string",
+            "isRequired": true,
+            "description": "Must be one of: Useme, Upwork, Facebook, or Other"
+          },
+          {
+            "name": "offerUrl",
+            "type": "string",
+            "isRequired": true,
+            "description": "URL or 'Not provided'"
+          },
+          {
+            "name": "serviceCategory",
+            "type": "string",
+            "isRequired": true,
+            "description": "Primary service category"
+          },
+          {
+            "name": "technologies",
+            "type": "string",
+            "isRequired": true,
+            "description": "Comma-separated list from available options only"
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "isRequired": true,
+            "description": "Strategic analysis"
+          }
+        ]
+      },
+      "module": "openai-gpt-3:transformTextToStructuredData",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "gpt-4o"
+            },
+            "parameters": {
+              "mode": "chose",
+              "items": [
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}},
+                {"type": {"mode": "chose", "label": "Text"}, "isRequired": {"mode": "chose"}}
+              ]
+            },
+            "objectDefinitions": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "openai-gpt-3"
+              },
+              "label": "My OpenAI connection"
+            }
+          }
+        },
+        "interface": [
+          {"name": "jobTitle", "type": "text"},
+          {"name": "description", "type": "text"},
+          {"name": "sourcePlatform", "type": "text"},
+          {"name": "offerUrl", "type": "text"},
+          {"name": "serviceCategory", "type": "text"},
+          {"name": "technologies", "type": "text"},
+          {"name": "notes", "type": "text"}
+        ],
+        "expect": [
+          {
+            "name": "model",
+            "type": "select",
+            "label": "Model",
+            "required": true
+          },
+          {
+            "name": "rawText",
+            "type": "text",
+            "label": "Text to Parse",
+            "required": true
+          },
+          {
+            "name": "prompt",
+            "type": "text",
+            "label": "Prompt",
+            "required": true
+          },
+          {
+            "name": "parameters",
+            "spec": {
+              "name": "value",
+              "spec": [],
+              "type": "collection",
+              "label": "Data Definition"
+            },
+            "type": "array",
+            "label": "Structured Data Definition",
+            "required": true
+          },
+          {
+            "name": "objectDefinitions",
+            "spec": {
+              "name": "value",
+              "spec": [
+                {
+                  "name": "name",
+                  "type": "text",
+                  "label": "Object Name",
+                  "required": true
+                },
+                {
+                  "name": "description",
+                  "type": "text",
+                  "label": "Description",
+                  "required": true
+                },
+                {
+                  "name": "properties",
+                  "spec": {
+                    "spec": [],
+                    "type": "collection",
+                    "label": "Property"
+                  },
+                  "type": "array",
+                  "label": "Properties",
+                  "labels": {
+                    "add": "Add property"
+                  },
+                  "required": true
+                }
+              ],
+              "type": "collection",
+              "label": "Object Definition"
+            },
+            "type": "array",
+            "label": "Object Definitions"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:openai-gpt-3",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 9809366
+      }
+    },
+    {
+      "id": 5,
+      "filter": {
+        "name": "Data Validation ✅",
+        "conditions": [
+          [
+            {"a": "{{length(4.jobTitle)}}", "b": "2", "o": "number:greater"},
+            {"a": "{{length(4.description)}}", "b": "10", "o": "number:greater"},
+            {"a": "{{length(4.serviceCategory)}}", "b": "0", "o": "number:greater"}
+          ]
+        ]
+      },
+      "mapper": {
+        "base": "appVxBcAyNYIxSBn0",
+        "table": "tbl6C2rfl75XQCwk3",
+        "record": {
+          "fld4LVMgyNoWEsFCr": "{{4.description}}",
+          "fldAE4NRGEkSfS1Aw": "{{formatDate(now; \"MM/DD/YYYY\")}}",
+          "fldYMNkTSUOOXKD1j": "{{4.jobTitle}}",
+          "fldeRKtlloqYLBfVp": "{{split(trim(4.technologies); \",\")}}",
+          "fldtSkcWePQTFhrrX": "{{4.serviceCategory}}",
+          "flduHN11yUUkskD5j": "{{4.offerUrl}}",
+          "flduaX5eISls9yWKM": "{{4.notes}}",
+          "fldz5J1Xu777rJdM2": "{{4.sourcePlatform}}"
+        },
+        "typecast": true,
+        "useColumnId": false
+      },
+      "module": "airtable:ActionCreateRecord",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 800,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "base": {
+              "label": "Freelance Market Research"
+            },
+            "table": {
+              "label": "Offers"
+            },
+            "typecast": {
+              "mode": "chose"
+            },
+            "useColumnId": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "airtable2"
+              },
+              "label": "SmartFlow - AirTable"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:airtable3,airtable2",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13494574
+      }
+    },
+    {
+      "id": 6,
+      "mapper": {
+        "body": "✅ Offer saved successfully to Airtable!\n\nRecord Details:\n- Title: {{4.jobTitle}}\n- Platform: {{4.sourcePlatform}}\n- Category: {{4.serviceCategory}}\n- Technologies: {{4.technologies}}\n- Airtable Record ID: {{5.id}}",
+        "status": "200",
+        "headers": []
+      },
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 1000,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "headers": {
+              "mode": "chose"
+            }
+          }
+        },
+        "expect": [
+          {
+            "name": "status",
+            "type": "uinteger",
+            "label": "Status",
+            "required": true,
+            "validate": {
+              "min": 100
+            }
+          },
+          {
+            "name": "body",
+            "type": "any",
+            "label": "Body"
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key",
+                "required": true,
+                "validate": {
+                  "max": 256
+                }
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value",
+                "required": true,
+                "validate": {
+                  "max": 4096
+                }
+              }
+            ],
+            "type": "array",
+            "label": "Custom headers",
+            "validate": {
+              "maxItems": 16
+            }
+          }
+        ]
+      },
+      "parameters": {}
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu2.make.com"
+  }
+}
