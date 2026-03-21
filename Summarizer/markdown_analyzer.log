@@ -1,0 +1,1181 @@
+2026-01-01 16:54:26,576 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:54:26,576 - __main__ - INFO - MARKDOWN COURSE ANALYZER
+2026-01-01 16:54:26,576 - __main__ - INFO - Processing Markdown files with OpenAI GPT
+2026-01-01 16:54:26,577 - __main__ - INFO - ======================================================================
+
+2026-01-01 16:54:26,577 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:54:26,577 - __main__ - INFO - VALIDATING SETUP
+2026-01-01 16:54:26,577 - __main__ - INFO - ======================================================================
+2026-01-01 16:54:26,578 - __main__ - INFO - ✓ Input directory exists: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Pure Lessons Files - EN
+2026-01-01 16:54:26,580 - __main__ - INFO - ✓ Found 31 Markdown file(s) to process
+2026-01-01 16:54:26,581 - __main__ - ERROR - 
+❌ SETUP ERROR: Prompt file not found: D:\Projects\Agents\Summarizer\prompt\summary_prompt.md
+
+2026-01-01 16:54:50,412 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:54:50,412 - __main__ - INFO - MARKDOWN COURSE ANALYZER
+2026-01-01 16:54:50,413 - __main__ - INFO - Processing Markdown files with OpenAI GPT
+2026-01-01 16:54:50,413 - __main__ - INFO - ======================================================================
+
+2026-01-01 16:54:50,413 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:54:50,413 - __main__ - INFO - VALIDATING SETUP
+2026-01-01 16:54:50,414 - __main__ - INFO - ======================================================================
+2026-01-01 16:54:50,414 - __main__ - INFO - ✓ Input directory exists: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Pure Lessons Files - EN
+2026-01-01 16:54:50,415 - __main__ - INFO - ✓ Found 31 Markdown file(s) to process
+2026-01-01 16:54:50,415 - __main__ - ERROR - 
+❌ SETUP ERROR: Prompt file not found: D:\Projects\Agents\Summarizer\prompt\summary_prompt.md
+
+2026-01-01 16:55:11,435 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:55:11,436 - __main__ - INFO - MARKDOWN COURSE ANALYZER
+2026-01-01 16:55:11,436 - __main__ - INFO - Processing Markdown files with OpenAI GPT
+2026-01-01 16:55:11,436 - __main__ - INFO - ======================================================================
+
+2026-01-01 16:55:11,437 - __main__ - INFO - 
+======================================================================
+2026-01-01 16:55:11,437 - __main__ - INFO - VALIDATING SETUP
+2026-01-01 16:55:11,437 - __main__ - INFO - ======================================================================
+2026-01-01 16:55:11,437 - __main__ - INFO - ✓ Input directory exists: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Pure Lessons Files - EN
+2026-01-01 16:55:11,439 - __main__ - INFO - ✓ Found 31 Markdown file(s) to process
+2026-01-01 16:55:11,439 - __main__ - INFO - ✓ Prompt file exists: D:\Projects\Agents\Summarizer\prompt\summary_prompt v1.md
+2026-01-01 16:55:11,439 - __main__ - INFO - ✓ Output directory ready: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Analysis Output
+2026-01-01 16:55:11,440 - __main__ - INFO - ======================================================================
+
+2026-01-01 16:55:11,440 - __main__ - INFO - [1/4] Loading analysis prompt...
+2026-01-01 16:55:11,441 - __main__ - INFO - ✓ Loaded prompt from: D:\Projects\Agents\Summarizer\prompt\summary_prompt v1.md
+2026-01-01 16:55:11,441 - __main__ - INFO -   Prompt length: 1793 characters
+2026-01-01 16:55:11,441 - __main__ - INFO - ✓ Prompt loaded
+
+2026-01-01 16:55:11,441 - __main__ - INFO - [2/4] Initializing document processor...
+2026-01-01 16:55:11,959 - utils.llm_client - INFO - Initialized OpenAI client with model: gpt-4o
+2026-01-01 16:55:11,959 - utils.document_processor - INFO - Document processor initialized
+2026-01-01 16:55:11,959 - utils.document_processor - INFO -   Max chunk size: 100,000 chars
+2026-01-01 16:55:11,960 - utils.document_processor - INFO -   Chunk overlap: 500 chars
+2026-01-01 16:55:11,960 - __main__ - INFO - ✓ Processor initialized
+
+2026-01-01 16:55:11,960 - __main__ - INFO - [3/4] Processing Markdown documents...
+2026-01-01 16:55:11,960 - __main__ - INFO - ======================================================================
+2026-01-01 16:55:11,961 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:11,961 - utils.document_processor - INFO - BATCH PROCESSING STARTED
+2026-01-01 16:55:11,961 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:11,961 - utils.document_processor - INFO - Source directory: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Pure Lessons Files - EN
+2026-01-01 16:55:11,961 - utils.document_processor - INFO - Recursive mode: Enabled
+2026-01-01 16:55:11,962 - utils.document_processor - INFO - ======================================================================
+
+2026-01-01 16:55:11,962 - utils.document_processor - INFO - Loading Markdown files...
+2026-01-01 16:55:11,962 - utils.markdown_loader - INFO - 
+======================================================================
+2026-01-01 16:55:11,962 - utils.markdown_loader - INFO - Scanning for Markdown files in: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Pure Lessons Files - EN
+2026-01-01 16:55:11,963 - utils.markdown_loader - INFO - Recursive mode: True
+2026-01-01 16:55:11,963 - utils.markdown_loader - INFO - ======================================================================
+2026-01-01 16:55:11,963 - utils.markdown_loader - INFO - Using recursive search...
+2026-01-01 16:55:11,965 - utils.markdown_loader - INFO - 
+✓ Found 31 Markdown file(s)
+2026-01-01 16:55:11,965 - utils.markdown_loader - INFO - 
+Markdown files by folder:
+2026-01-01 16:55:11,966 - utils.markdown_loader - INFO -   📁 S0/ → 5 file(s)
+2026-01-01 16:55:11,966 - utils.markdown_loader - INFO -      - S00E01.md
+2026-01-01 16:55:11,967 - utils.markdown_loader - INFO -      - S00E02.md
+2026-01-01 16:55:11,967 - utils.markdown_loader - INFO -      - S00E03.md
+2026-01-01 16:55:11,967 - utils.markdown_loader - INFO -      ... and 2 more
+2026-01-01 16:55:11,967 - utils.markdown_loader - INFO -   📁 S1/ → 6 file(s)
+2026-01-01 16:55:11,967 - utils.markdown_loader - INFO -      - S01E01-1730570369.md
+2026-01-01 16:55:11,968 - utils.markdown_loader - INFO -      - S01E02-custom-data-1730734993.md
+2026-01-01 16:55:11,968 - utils.markdown_loader - INFO -      - s01e01-interaction-with-a-large-language-model-1730712780.md
+2026-01-01 16:55:11,968 - utils.markdown_loader - INFO -      ... and 3 more
+2026-01-01 16:55:11,968 - utils.markdown_loader - INFO -   📁 S2/ → 5 file(s)
+2026-01-01 16:55:11,968 - utils.markdown_loader - INFO -      - S02E01-en-1731281030.md
+2026-01-01 16:55:11,969 - utils.markdown_loader - INFO -      - S02E02-en-1731391160.md
+2026-01-01 16:55:11,969 - utils.markdown_loader - INFO -      - S02E03-en-1731507127.md
+2026-01-01 16:55:11,969 - utils.markdown_loader - INFO -      ... and 2 more
+2026-01-01 16:55:11,969 - utils.markdown_loader - INFO -   📁 S3/ → 5 file(s)
+2026-01-01 16:55:11,969 - utils.markdown_loader - INFO -      - S03E01-en-1731912954.md
+2026-01-01 16:55:11,970 - utils.markdown_loader - INFO -      - S03E02-semantic-search-1732006990.md
+2026-01-01 16:55:11,970 - utils.markdown_loader - INFO -      - S03E03-en-1732084642.md
+2026-01-01 16:55:11,970 - utils.markdown_loader - INFO -      ... and 2 more
+2026-01-01 16:55:11,970 - utils.markdown_loader - INFO -   📁 S4/ → 5 file(s)
+2026-01-01 16:55:11,970 - utils.markdown_loader - INFO -      - S04E01-en-1732514635.md
+2026-01-01 16:55:11,971 - utils.markdown_loader - INFO -      - S04E02-en-1732607702.md
+2026-01-01 16:55:11,971 - utils.markdown_loader - INFO -      - S04E03-en-1732688272.md
+2026-01-01 16:55:11,971 - utils.markdown_loader - INFO -      ... and 2 more
+2026-01-01 16:55:11,971 - utils.markdown_loader - INFO -   📁 S5/ → 5 file(s)
+2026-01-01 16:55:11,972 - utils.markdown_loader - INFO -      - S05E01-en-1733129253.md
+2026-01-01 16:55:11,972 - utils.markdown_loader - INFO -      - S05E02-en-1733195621.md
+2026-01-01 16:55:11,972 - utils.markdown_loader - INFO -      - S05E03-en-1733294640.md
+2026-01-01 16:55:11,972 - utils.markdown_loader - INFO -      ... and 2 more
+2026-01-01 16:55:11,973 - utils.markdown_loader - INFO - 
+======================================================================
+2026-01-01 16:55:11,973 - utils.markdown_loader - INFO - Loading content from 31 files...
+2026-01-01 16:55:11,973 - utils.markdown_loader - INFO - ======================================================================
+
+2026-01-01 16:55:11,973 - utils.markdown_loader - INFO - [1/31] S00E01.md
+2026-01-01 16:55:11,974 - utils.markdown_loader - INFO - Reading: S00E01.md
+2026-01-01 16:55:11,974 - utils.markdown_loader - INFO - Successfully loaded 28,333 characters (229 lines)
+2026-01-01 16:55:11,975 - utils.markdown_loader - INFO -   ✓ Loaded (1 total)
+2026-01-01 16:55:11,975 - utils.markdown_loader - INFO - [2/31] S00E02.md
+2026-01-01 16:55:11,976 - utils.markdown_loader - INFO - Reading: S00E02.md
+2026-01-01 16:55:12,010 - utils.markdown_loader - INFO - Successfully loaded 35,576 characters (274 lines)
+2026-01-01 16:55:12,010 - utils.markdown_loader - INFO -   ✓ Loaded (2 total)
+2026-01-01 16:55:12,010 - utils.markdown_loader - INFO - [3/31] S00E03.md
+2026-01-01 16:55:12,011 - utils.markdown_loader - INFO - Reading: S00E03.md
+2026-01-01 16:55:12,031 - utils.markdown_loader - INFO - Successfully loaded 37,946 characters (297 lines)
+2026-01-01 16:55:12,031 - utils.markdown_loader - INFO -   ✓ Loaded (3 total)
+2026-01-01 16:55:12,031 - utils.markdown_loader - INFO - [4/31] S00E04.md
+2026-01-01 16:55:12,031 - utils.markdown_loader - INFO - Reading: S00E04.md
+2026-01-01 16:55:12,048 - utils.markdown_loader - INFO - Successfully loaded 27,012 characters (203 lines)
+2026-01-01 16:55:12,048 - utils.markdown_loader - INFO -   ✓ Loaded (4 total)
+2026-01-01 16:55:12,048 - utils.markdown_loader - INFO - [5/31] S00E05.md
+2026-01-01 16:55:12,049 - utils.markdown_loader - INFO - Reading: S00E05.md
+2026-01-01 16:55:12,072 - utils.markdown_loader - INFO - Successfully loaded 21,512 characters (183 lines)
+2026-01-01 16:55:12,072 - utils.markdown_loader - INFO -   ✓ Loaded (5 total)
+2026-01-01 16:55:12,072 - utils.markdown_loader - INFO - [6/31] S01E01-1730570369.md
+2026-01-01 16:55:12,073 - utils.markdown_loader - INFO - Reading: S01E01-1730570369.md
+2026-01-01 16:55:12,096 - utils.markdown_loader - INFO - Successfully loaded 28,373 characters (212 lines)
+2026-01-01 16:55:12,096 - utils.markdown_loader - INFO -   ✓ Loaded (6 total)
+2026-01-01 16:55:12,096 - utils.markdown_loader - INFO - [7/31] s01e01-interaction-with-a-large-language-model-1730712780.md
+2026-01-01 16:55:12,096 - utils.markdown_loader - INFO - Reading: s01e01-interaction-with-a-large-language-model-1730712780.md
+2026-01-01 16:55:12,120 - utils.markdown_loader - INFO - Successfully loaded 28,304 characters (212 lines)
+2026-01-01 16:55:12,121 - utils.markdown_loader - INFO -   ✓ Loaded (7 total)
+2026-01-01 16:55:12,121 - utils.markdown_loader - INFO - [8/31] S01E02-custom-data-1730734993.md
+2026-01-01 16:55:12,121 - utils.markdown_loader - INFO - Reading: S01E02-custom-data-1730734993.md
+2026-01-01 16:55:12,149 - utils.markdown_loader - INFO - Successfully loaded 22,392 characters (166 lines)
+2026-01-01 16:55:12,150 - utils.markdown_loader - INFO -   ✓ Loaded (8 total)
+2026-01-01 16:55:12,151 - utils.markdown_loader - INFO - [9/31] s01e03-limits-1730872641.md
+2026-01-01 16:55:12,151 - utils.markdown_loader - INFO - Reading: s01e03-limits-1730872641.md
+2026-01-01 16:55:12,172 - utils.markdown_loader - INFO - Successfully loaded 24,569 characters (178 lines)
+2026-01-01 16:55:12,172 - utils.markdown_loader - INFO -   ✓ Loaded (9 total)
+2026-01-01 16:55:12,173 - utils.markdown_loader - INFO - [10/31] s01e04-optimization-1730967180.md
+2026-01-01 16:55:12,173 - utils.markdown_loader - INFO - Reading: s01e04-optimization-1730967180.md
+2026-01-01 16:55:12,206 - utils.markdown_loader - INFO - Successfully loaded 27,345 characters (218 lines)
+2026-01-01 16:55:12,206 - utils.markdown_loader - INFO -   ✓ Loaded (10 total)
+2026-01-01 16:55:12,207 - utils.markdown_loader - INFO - [11/31] s01e05-production-1731044379.md
+2026-01-01 16:55:12,207 - utils.markdown_loader - INFO - Reading: s01e05-production-1731044379.md
+2026-01-01 16:55:12,221 - utils.markdown_loader - INFO - Successfully loaded 21,906 characters (181 lines)
+2026-01-01 16:55:12,221 - utils.markdown_loader - INFO -   ✓ Loaded (11 total)
+2026-01-01 16:55:12,221 - utils.markdown_loader - INFO - [12/31] S02E01-en-1731281030.md
+2026-01-01 16:55:12,222 - utils.markdown_loader - INFO - Reading: S02E01-en-1731281030.md
+2026-01-01 16:55:12,238 - utils.markdown_loader - INFO - Successfully loaded 13,664 characters (115 lines)
+2026-01-01 16:55:12,239 - utils.markdown_loader - INFO -   ✓ Loaded (12 total)
+2026-01-01 16:55:12,239 - utils.markdown_loader - INFO - [13/31] S02E02-en-1731391160.md
+2026-01-01 16:55:12,239 - utils.markdown_loader - INFO - Reading: S02E02-en-1731391160.md
+2026-01-01 16:55:12,252 - utils.markdown_loader - INFO - Successfully loaded 11,325 characters (99 lines)
+2026-01-01 16:55:12,252 - utils.markdown_loader - INFO -   ✓ Loaded (13 total)
+2026-01-01 16:55:12,252 - utils.markdown_loader - INFO - [14/31] S02E03-en-1731507127.md
+2026-01-01 16:55:12,253 - utils.markdown_loader - INFO - Reading: S02E03-en-1731507127.md
+2026-01-01 16:55:12,279 - utils.markdown_loader - INFO - Successfully loaded 12,380 characters (92 lines)
+2026-01-01 16:55:12,280 - utils.markdown_loader - INFO -   ✓ Loaded (14 total)
+2026-01-01 16:55:12,280 - utils.markdown_loader - INFO - [15/31] S02E04-en-1731564333.md
+2026-01-01 16:55:12,280 - utils.markdown_loader - INFO - Reading: S02E04-en-1731564333.md
+2026-01-01 16:55:12,297 - utils.markdown_loader - INFO - Successfully loaded 15,002 characters (118 lines)
+2026-01-01 16:55:12,297 - utils.markdown_loader - INFO -   ✓ Loaded (15 total)
+2026-01-01 16:55:12,298 - utils.markdown_loader - INFO - [16/31] S02E05-en-1731659130.md
+2026-01-01 16:55:12,298 - utils.markdown_loader - INFO - Reading: S02E05-en-1731659130.md
+2026-01-01 16:55:12,309 - utils.markdown_loader - INFO - Successfully loaded 9,853 characters (80 lines)
+2026-01-01 16:55:12,309 - utils.markdown_loader - INFO -   ✓ Loaded (16 total)
+2026-01-01 16:55:12,310 - utils.markdown_loader - INFO - [17/31] S03E01-en-1731912954.md
+2026-01-01 16:55:12,310 - utils.markdown_loader - INFO - Reading: S03E01-en-1731912954.md
+2026-01-01 16:55:12,329 - utils.markdown_loader - INFO - Successfully loaded 14,080 characters (125 lines)
+2026-01-01 16:55:12,330 - utils.markdown_loader - INFO -   ✓ Loaded (17 total)
+2026-01-01 16:55:12,330 - utils.markdown_loader - INFO - [18/31] S03E02-semantic-search-1732006990.md
+2026-01-01 16:55:12,331 - utils.markdown_loader - INFO - Reading: S03E02-semantic-search-1732006990.md
+2026-01-01 16:55:12,350 - utils.markdown_loader - INFO - Successfully loaded 15,283 characters (150 lines)
+2026-01-01 16:55:12,351 - utils.markdown_loader - INFO -   ✓ Loaded (18 total)
+2026-01-01 16:55:12,351 - utils.markdown_loader - INFO - [19/31] S03E03-en-1732084642.md
+2026-01-01 16:55:12,351 - utils.markdown_loader - INFO - Reading: S03E03-en-1732084642.md
+2026-01-01 16:55:12,371 - utils.markdown_loader - INFO - Successfully loaded 14,353 characters (168 lines)
+2026-01-01 16:55:12,371 - utils.markdown_loader - INFO -   ✓ Loaded (19 total)
+2026-01-01 16:55:12,371 - utils.markdown_loader - INFO - [20/31] S03E04-en-1732179240.md
+2026-01-01 16:55:12,372 - utils.markdown_loader - INFO - Reading: S03E04-en-1732179240.md
+2026-01-01 16:55:12,389 - utils.markdown_loader - INFO - Successfully loaded 13,512 characters (130 lines)
+2026-01-01 16:55:12,389 - utils.markdown_loader - INFO -   ✓ Loaded (20 total)
+2026-01-01 16:55:12,390 - utils.markdown_loader - INFO - [21/31] S03E05-en-1732262778.md
+2026-01-01 16:55:12,390 - utils.markdown_loader - INFO - Reading: S03E05-en-1732262778.md
+2026-01-01 16:55:12,409 - utils.markdown_loader - INFO - Successfully loaded 14,389 characters (152 lines)
+2026-01-01 16:55:12,410 - utils.markdown_loader - INFO -   ✓ Loaded (21 total)
+2026-01-01 16:55:12,410 - utils.markdown_loader - INFO - [22/31] S04E01-en-1732514635.md
+2026-01-01 16:55:12,411 - utils.markdown_loader - INFO - Reading: S04E01-en-1732514635.md
+2026-01-01 16:55:12,430 - utils.markdown_loader - INFO - Successfully loaded 19,041 characters (200 lines)
+2026-01-01 16:55:12,430 - utils.markdown_loader - INFO -   ✓ Loaded (22 total)
+2026-01-01 16:55:12,430 - utils.markdown_loader - INFO - [23/31] S04E02-en-1732607702.md
+2026-01-01 16:55:12,431 - utils.markdown_loader - INFO - Reading: S04E02-en-1732607702.md
+2026-01-01 16:55:12,450 - utils.markdown_loader - INFO - Successfully loaded 10,227 characters (109 lines)
+2026-01-01 16:55:12,450 - utils.markdown_loader - INFO -   ✓ Loaded (23 total)
+2026-01-01 16:55:12,451 - utils.markdown_loader - INFO - [24/31] S04E03-en-1732688272.md
+2026-01-01 16:55:12,451 - utils.markdown_loader - INFO - Reading: S04E03-en-1732688272.md
+2026-01-01 16:55:12,468 - utils.markdown_loader - INFO - Successfully loaded 12,043 characters (107 lines)
+2026-01-01 16:55:12,469 - utils.markdown_loader - INFO -   ✓ Loaded (24 total)
+2026-01-01 16:55:12,469 - utils.markdown_loader - INFO - [25/31] S04E04-en-1732773579.md
+2026-01-01 16:55:12,469 - utils.markdown_loader - INFO - Reading: S04E04-en-1732773579.md
+2026-01-01 16:55:12,486 - utils.markdown_loader - INFO - Successfully loaded 18,525 characters (180 lines)
+2026-01-01 16:55:12,486 - utils.markdown_loader - INFO -   ✓ Loaded (25 total)
+2026-01-01 16:55:12,487 - utils.markdown_loader - INFO - [26/31] S04E05-en-1732864171.md
+2026-01-01 16:55:12,487 - utils.markdown_loader - INFO - Reading: S04E05-en-1732864171.md
+2026-01-01 16:55:12,504 - utils.markdown_loader - INFO - Successfully loaded 15,072 characters (124 lines)
+2026-01-01 16:55:12,504 - utils.markdown_loader - INFO -   ✓ Loaded (26 total)
+2026-01-01 16:55:12,504 - utils.markdown_loader - INFO - [27/31] S05E01-en-1733129253.md
+2026-01-01 16:55:12,504 - utils.markdown_loader - INFO - Reading: S05E01-en-1733129253.md
+2026-01-01 16:55:12,521 - utils.markdown_loader - INFO - Successfully loaded 21,717 characters (188 lines)
+2026-01-01 16:55:12,522 - utils.markdown_loader - INFO -   ✓ Loaded (27 total)
+2026-01-01 16:55:12,522 - utils.markdown_loader - INFO - [28/31] S05E02-en-1733195621.md
+2026-01-01 16:55:12,522 - utils.markdown_loader - INFO - Reading: S05E02-en-1733195621.md
+2026-01-01 16:55:12,541 - utils.markdown_loader - INFO - Successfully loaded 17,658 characters (182 lines)
+2026-01-01 16:55:12,541 - utils.markdown_loader - INFO -   ✓ Loaded (28 total)
+2026-01-01 16:55:12,541 - utils.markdown_loader - INFO - [29/31] S05E03-en-1733294640.md
+2026-01-01 16:55:12,542 - utils.markdown_loader - INFO - Reading: S05E03-en-1733294640.md
+2026-01-01 16:55:12,562 - utils.markdown_loader - INFO - Successfully loaded 22,304 characters (199 lines)
+2026-01-01 16:55:12,563 - utils.markdown_loader - INFO -   ✓ Loaded (29 total)
+2026-01-01 16:55:12,563 - utils.markdown_loader - INFO - [30/31] S05E04-en-1733386907.md
+2026-01-01 16:55:12,564 - utils.markdown_loader - INFO - Reading: S05E04-en-1733386907.md
+2026-01-01 16:55:12,581 - utils.markdown_loader - INFO - Successfully loaded 22,841 characters (167 lines)
+2026-01-01 16:55:12,582 - utils.markdown_loader - INFO -   ✓ Loaded (30 total)
+2026-01-01 16:55:12,582 - utils.markdown_loader - INFO - [31/31] S05E05-en-1733443399.md
+2026-01-01 16:55:12,582 - utils.markdown_loader - INFO - Reading: S05E05-en-1733443399.md
+2026-01-01 16:55:12,648 - utils.markdown_loader - INFO - Successfully loaded 30,408 characters (284 lines)
+2026-01-01 16:55:12,649 - utils.markdown_loader - INFO -   ✓ Loaded (31 total)
+2026-01-01 16:55:12,649 - utils.markdown_loader - INFO - 
+======================================================================
+2026-01-01 16:55:12,649 - utils.markdown_loader - INFO - Loading Complete: 31/31 successful
+2026-01-01 16:55:12,649 - utils.markdown_loader - INFO - ======================================================================
+
+2026-01-01 16:55:12,650 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:12,650 - utils.document_processor - INFO - Loaded 31 Markdown document(s)
+2026-01-01 16:55:12,650 - utils.document_processor - INFO - ======================================================================
+
+2026-01-01 16:55:12,650 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:12,651 - utils.document_processor - INFO - DOCUMENT 1/31
+2026-01-01 16:55:12,651 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:12,651 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:12,651 - utils.document_processor - INFO - Processing: S0/S00E01.md
+2026-01-01 16:55:12,652 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:12,652 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:55:12,652 - utils.document_processor - INFO - Characters: 28,333
+2026-01-01 16:55:12,652 - utils.document_processor - INFO - Lines: 229
+2026-01-01 16:55:12,652 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:12,653 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:12,653 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:12,653 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:12,653 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:12,653 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:19,420 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:55:19,432 - utils.llm_client - INFO - API call successful - Input tokens: 8620, Output tokens: 549, Total tokens: 9169
+2026-01-01 16:55:19,432 - utils.llm_client - INFO - Estimated cost: $0.0270
+2026-01-01 16:55:19,433 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:55:19,433 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:55:19,434 - utils.document_processor - INFO -   ✓ Summary length: 2676 chars
+2026-01-01 16:55:19,434 - utils.document_processor - INFO - ✓ Successfully processed: S00E01.md
+2026-01-01 16:55:19,435 - utils.document_processor - INFO - Current summaries in list: 1
+2026-01-01 16:55:19,435 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:19,436 - utils.document_processor - INFO - DOCUMENT 2/31
+2026-01-01 16:55:19,436 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:19,436 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:19,437 - utils.document_processor - INFO - Processing: S0/S00E02.md
+2026-01-01 16:55:19,437 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:19,438 - utils.document_processor - INFO - File size: 0.04 MB
+2026-01-01 16:55:19,438 - utils.document_processor - INFO - Characters: 35,576
+2026-01-01 16:55:19,438 - utils.document_processor - INFO - Lines: 274
+2026-01-01 16:55:19,439 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:19,439 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:19,439 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:19,440 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:19,440 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:19,440 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:25,466 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:55:25,467 - utils.llm_client - INFO - API call successful - Input tokens: 10522, Output tokens: 483, Total tokens: 11005
+2026-01-01 16:55:25,467 - utils.llm_client - INFO - Estimated cost: $0.0311
+2026-01-01 16:55:25,467 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:55:25,467 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:55:25,468 - utils.document_processor - INFO -   ✓ Summary length: 2444 chars
+2026-01-01 16:55:25,468 - utils.document_processor - INFO - ✓ Successfully processed: S00E02.md
+2026-01-01 16:55:25,468 - utils.document_processor - INFO - Current summaries in list: 2
+2026-01-01 16:55:25,468 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:25,468 - utils.document_processor - INFO - DOCUMENT 3/31
+2026-01-01 16:55:25,469 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:25,469 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:25,469 - utils.document_processor - INFO - Processing: S0/S00E03.md
+2026-01-01 16:55:25,469 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:25,469 - utils.document_processor - INFO - File size: 0.04 MB
+2026-01-01 16:55:25,470 - utils.document_processor - INFO - Characters: 37,946
+2026-01-01 16:55:25,470 - utils.document_processor - INFO - Lines: 297
+2026-01-01 16:55:25,470 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:25,470 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:25,471 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:25,471 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:25,471 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:25,472 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:33,255 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:55:33,260 - utils.llm_client - INFO - API call successful - Input tokens: 11196, Output tokens: 545, Total tokens: 11741
+2026-01-01 16:55:33,261 - utils.llm_client - INFO - Estimated cost: $0.0334
+2026-01-01 16:55:33,262 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:55:33,263 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:55:33,264 - utils.document_processor - INFO -   ✓ Summary length: 2522 chars
+2026-01-01 16:55:33,264 - utils.document_processor - INFO - ✓ Successfully processed: S00E03.md
+2026-01-01 16:55:33,265 - utils.document_processor - INFO - Current summaries in list: 3
+2026-01-01 16:55:33,266 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:33,266 - utils.document_processor - INFO - DOCUMENT 4/31
+2026-01-01 16:55:33,267 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:33,268 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:33,268 - utils.document_processor - INFO - Processing: S0/S00E04.md
+2026-01-01 16:55:33,269 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:33,270 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:55:33,270 - utils.document_processor - INFO - Characters: 27,012
+2026-01-01 16:55:33,270 - utils.document_processor - INFO - Lines: 203
+2026-01-01 16:55:33,272 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:33,272 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:33,273 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:33,273 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:33,274 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:33,274 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:39,070 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:55:39,073 - utils.llm_client - INFO - API call successful - Input tokens: 8219, Output tokens: 504, Total tokens: 8723
+2026-01-01 16:55:39,074 - utils.llm_client - INFO - Estimated cost: $0.0256
+2026-01-01 16:55:39,074 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:55:39,075 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:55:39,075 - utils.document_processor - INFO -   ✓ Summary length: 2451 chars
+2026-01-01 16:55:39,076 - utils.document_processor - INFO - ✓ Successfully processed: S00E04.md
+2026-01-01 16:55:39,076 - utils.document_processor - INFO - Current summaries in list: 4
+2026-01-01 16:55:39,077 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:39,077 - utils.document_processor - INFO - DOCUMENT 5/31
+2026-01-01 16:55:39,077 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:39,078 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:39,078 - utils.document_processor - INFO - Processing: S0/S00E05.md
+2026-01-01 16:55:39,078 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:39,078 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:55:39,079 - utils.document_processor - INFO - Characters: 21,512
+2026-01-01 16:55:39,079 - utils.document_processor - INFO - Lines: 183
+2026-01-01 16:55:39,079 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:39,079 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:39,080 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:39,080 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:39,080 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:39,081 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:39,410 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:55:39,411 - openai._base_client - INFO - Retrying request to /chat/completions in 5.446000 seconds
+2026-01-01 16:55:45,796 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:55:45,797 - openai._base_client - INFO - Retrying request to /chat/completions in 1.394000 seconds
+2026-01-01 16:55:54,011 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:55:54,022 - utils.llm_client - INFO - API call successful - Input tokens: 6563, Output tokens: 516, Total tokens: 7079
+2026-01-01 16:55:54,023 - utils.llm_client - INFO - Estimated cost: $0.0216
+2026-01-01 16:55:54,025 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:55:54,026 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:55:54,026 - utils.document_processor - INFO -   ✓ Summary length: 2511 chars
+2026-01-01 16:55:54,027 - utils.document_processor - INFO - ✓ Successfully processed: S00E05.md
+2026-01-01 16:55:54,027 - utils.document_processor - INFO - Current summaries in list: 5
+2026-01-01 16:55:54,027 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:55:54,027 - utils.document_processor - INFO - DOCUMENT 6/31
+2026-01-01 16:55:54,027 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:55:54,028 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:55:54,028 - utils.document_processor - INFO - Processing: S1/S01E01-1730570369.md
+2026-01-01 16:55:54,028 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:55:54,028 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:55:54,028 - utils.document_processor - INFO - Characters: 28,373
+2026-01-01 16:55:54,029 - utils.document_processor - INFO - Lines: 212
+2026-01-01 16:55:54,029 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:55:54,029 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:55:54,029 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:55:54,030 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:55:54,030 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:55:54,030 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:55:54,271 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:55:54,271 - openai._base_client - INFO - Retrying request to /chat/completions in 8.704000 seconds
+2026-01-01 16:56:03,227 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:03,228 - openai._base_client - INFO - Retrying request to /chat/completions in 1.770000 seconds
+2026-01-01 16:56:12,642 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:56:12,650 - utils.llm_client - INFO - API call successful - Input tokens: 8629, Output tokens: 428, Total tokens: 9057
+2026-01-01 16:56:12,651 - utils.llm_client - INFO - Estimated cost: $0.0259
+2026-01-01 16:56:12,651 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:56:12,652 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:56:12,653 - utils.document_processor - INFO -   ✓ Summary length: 2238 chars
+2026-01-01 16:56:12,653 - utils.document_processor - INFO - ✓ Successfully processed: S01E01-1730570369.md
+2026-01-01 16:56:12,654 - utils.document_processor - INFO - Current summaries in list: 6
+2026-01-01 16:56:12,655 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:56:12,655 - utils.document_processor - INFO - DOCUMENT 7/31
+2026-01-01 16:56:12,656 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:56:12,657 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:56:12,657 - utils.document_processor - INFO - Processing: S1/s01e01-interaction-with-a-large-language-model-1730712780.md
+2026-01-01 16:56:12,658 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:56:12,659 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:56:12,659 - utils.document_processor - INFO - Characters: 28,304
+2026-01-01 16:56:12,660 - utils.document_processor - INFO - Lines: 212
+2026-01-01 16:56:12,660 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:56:12,661 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:56:12,662 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:56:12,662 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:56:12,663 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:56:12,664 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:56:12,898 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:12,898 - openai._base_client - INFO - Retrying request to /chat/completions in 7.224000 seconds
+2026-01-01 16:56:20,414 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:20,415 - openai._base_client - INFO - Retrying request to /chat/completions in 2.046000 seconds
+2026-01-01 16:56:28,132 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:56:28,139 - utils.llm_client - INFO - API call successful - Input tokens: 6777, Output tokens: 424, Total tokens: 7201
+2026-01-01 16:56:28,139 - utils.llm_client - INFO - Estimated cost: $0.0212
+2026-01-01 16:56:28,140 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:56:28,141 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:56:28,141 - utils.document_processor - INFO -   ✓ Summary length: 2280 chars
+2026-01-01 16:56:28,142 - utils.document_processor - INFO - ✓ Successfully processed: s01e01-interaction-with-a-large-language-model-1730712780.md
+2026-01-01 16:56:28,143 - utils.document_processor - INFO - Current summaries in list: 7
+2026-01-01 16:56:28,143 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:56:28,144 - utils.document_processor - INFO - DOCUMENT 8/31
+2026-01-01 16:56:28,144 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:56:28,145 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:56:28,146 - utils.document_processor - INFO - Processing: S1/S01E02-custom-data-1730734993.md
+2026-01-01 16:56:28,147 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:56:28,147 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:56:28,148 - utils.document_processor - INFO - Characters: 22,392
+2026-01-01 16:56:28,148 - utils.document_processor - INFO - Lines: 166
+2026-01-01 16:56:28,149 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:56:28,149 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:56:28,150 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:56:28,150 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:56:28,151 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:56:28,151 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:56:28,490 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:28,491 - openai._base_client - INFO - Retrying request to /chat/completions in 6.126000 seconds
+2026-01-01 16:56:40,804 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:56:40,810 - utils.llm_client - INFO - API call successful - Input tokens: 4995, Output tokens: 533, Total tokens: 5528
+2026-01-01 16:56:40,810 - utils.llm_client - INFO - Estimated cost: $0.0178
+2026-01-01 16:56:40,811 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:56:40,812 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:56:40,813 - utils.document_processor - INFO -   ✓ Summary length: 2772 chars
+2026-01-01 16:56:40,813 - utils.document_processor - INFO - ✓ Successfully processed: S01E02-custom-data-1730734993.md
+2026-01-01 16:56:40,813 - utils.document_processor - INFO - Current summaries in list: 8
+2026-01-01 16:56:40,814 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:56:40,814 - utils.document_processor - INFO - DOCUMENT 9/31
+2026-01-01 16:56:40,814 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:56:40,815 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:56:40,815 - utils.document_processor - INFO - Processing: S1/s01e03-limits-1730872641.md
+2026-01-01 16:56:40,815 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:56:40,815 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:56:40,816 - utils.document_processor - INFO - Characters: 24,569
+2026-01-01 16:56:40,816 - utils.document_processor - INFO - Lines: 178
+2026-01-01 16:56:40,816 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:56:40,816 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:56:40,817 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:56:40,817 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:56:40,817 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:56:40,818 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:56:41,039 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:41,040 - openai._base_client - INFO - Retrying request to /chat/completions in 6.114000 seconds
+2026-01-01 16:56:52,397 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:56:52,400 - utils.llm_client - INFO - API call successful - Input tokens: 5414, Output tokens: 448, Total tokens: 5862
+2026-01-01 16:56:52,400 - utils.llm_client - INFO - Estimated cost: $0.0180
+2026-01-01 16:56:52,401 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:56:52,401 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:56:52,402 - utils.document_processor - INFO -   ✓ Summary length: 2372 chars
+2026-01-01 16:56:52,403 - utils.document_processor - INFO - ✓ Successfully processed: s01e03-limits-1730872641.md
+2026-01-01 16:56:52,403 - utils.document_processor - INFO - Current summaries in list: 9
+2026-01-01 16:56:52,404 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:56:52,404 - utils.document_processor - INFO - DOCUMENT 10/31
+2026-01-01 16:56:52,405 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:56:52,405 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:56:52,406 - utils.document_processor - INFO - Processing: S1/s01e04-optimization-1730967180.md
+2026-01-01 16:56:52,407 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:56:52,407 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:56:52,408 - utils.document_processor - INFO - Characters: 27,345
+2026-01-01 16:56:52,408 - utils.document_processor - INFO - Lines: 218
+2026-01-01 16:56:52,409 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:56:52,409 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:56:52,410 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:56:52,410 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:56:52,411 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:56:52,411 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:56:52,630 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:56:52,631 - openai._base_client - INFO - Retrying request to /chat/completions in 8.048000 seconds
+2026-01-01 16:57:05,586 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:05,595 - utils.llm_client - INFO - API call successful - Input tokens: 6379, Output tokens: 440, Total tokens: 6819
+2026-01-01 16:57:05,596 - utils.llm_client - INFO - Estimated cost: $0.0203
+2026-01-01 16:57:05,596 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:05,596 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:05,597 - utils.document_processor - INFO -   ✓ Summary length: 2249 chars
+2026-01-01 16:57:05,597 - utils.document_processor - INFO - ✓ Successfully processed: s01e04-optimization-1730967180.md
+2026-01-01 16:57:05,598 - utils.document_processor - INFO - Current summaries in list: 10
+2026-01-01 16:57:05,598 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:05,598 - utils.document_processor - INFO - DOCUMENT 11/31
+2026-01-01 16:57:05,599 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:05,599 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:05,599 - utils.document_processor - INFO - Processing: S1/s01e05-production-1731044379.md
+2026-01-01 16:57:05,600 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:05,600 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:57:05,600 - utils.document_processor - INFO - Characters: 21,906
+2026-01-01 16:57:05,601 - utils.document_processor - INFO - Lines: 181
+2026-01-01 16:57:05,601 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:05,601 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:05,602 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:05,602 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:05,603 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:05,603 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:05,843 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:05,844 - openai._base_client - INFO - Retrying request to /chat/completions in 5.244000 seconds
+2026-01-01 16:57:16,262 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:16,270 - utils.llm_client - INFO - API call successful - Input tokens: 5075, Output tokens: 440, Total tokens: 5515
+2026-01-01 16:57:16,271 - utils.llm_client - INFO - Estimated cost: $0.0171
+2026-01-01 16:57:16,272 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:16,273 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:16,274 - utils.document_processor - INFO -   ✓ Summary length: 2363 chars
+2026-01-01 16:57:16,275 - utils.document_processor - INFO - ✓ Successfully processed: s01e05-production-1731044379.md
+2026-01-01 16:57:16,276 - utils.document_processor - INFO - Current summaries in list: 11
+2026-01-01 16:57:16,277 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:16,278 - utils.document_processor - INFO - DOCUMENT 12/31
+2026-01-01 16:57:16,278 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:16,278 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:16,278 - utils.document_processor - INFO - Processing: S2/S02E01-en-1731281030.md
+2026-01-01 16:57:16,279 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:16,279 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:16,279 - utils.document_processor - INFO - Characters: 13,664
+2026-01-01 16:57:16,279 - utils.document_processor - INFO - Lines: 115
+2026-01-01 16:57:16,279 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:16,280 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:16,280 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:16,280 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:16,280 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:16,280 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:16,479 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:16,479 - openai._base_client - INFO - Retrying request to /chat/completions in 1.382000 seconds
+2026-01-01 16:57:22,771 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:22,773 - utils.llm_client - INFO - API call successful - Input tokens: 3164, Output tokens: 490, Total tokens: 3654
+2026-01-01 16:57:22,773 - utils.llm_client - INFO - Estimated cost: $0.0128
+2026-01-01 16:57:22,773 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:22,773 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:22,774 - utils.document_processor - INFO -   ✓ Summary length: 2520 chars
+2026-01-01 16:57:22,774 - utils.document_processor - INFO - ✓ Successfully processed: S02E01-en-1731281030.md
+2026-01-01 16:57:22,774 - utils.document_processor - INFO - Current summaries in list: 12
+2026-01-01 16:57:22,775 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:22,775 - utils.document_processor - INFO - DOCUMENT 13/31
+2026-01-01 16:57:22,775 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:22,776 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:22,776 - utils.document_processor - INFO - Processing: S2/S02E02-en-1731391160.md
+2026-01-01 16:57:22,776 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:22,776 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:22,777 - utils.document_processor - INFO - Characters: 11,325
+2026-01-01 16:57:22,777 - utils.document_processor - INFO - Lines: 99
+2026-01-01 16:57:22,777 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:22,778 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:22,778 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:22,778 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:22,778 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:22,779 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:22,981 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:22,982 - openai._base_client - INFO - Retrying request to /chat/completions in 0.622000 seconds
+2026-01-01 16:57:28,728 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:28,739 - utils.llm_client - INFO - API call successful - Input tokens: 2680, Output tokens: 539, Total tokens: 3219
+2026-01-01 16:57:28,740 - utils.llm_client - INFO - Estimated cost: $0.0121
+2026-01-01 16:57:28,740 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:28,740 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:28,741 - utils.document_processor - INFO -   ✓ Summary length: 2541 chars
+2026-01-01 16:57:28,741 - utils.document_processor - INFO - ✓ Successfully processed: S02E02-en-1731391160.md
+2026-01-01 16:57:28,742 - utils.document_processor - INFO - Current summaries in list: 13
+2026-01-01 16:57:28,742 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:28,743 - utils.document_processor - INFO - DOCUMENT 14/31
+2026-01-01 16:57:28,743 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:28,744 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:28,744 - utils.document_processor - INFO - Processing: S2/S02E03-en-1731507127.md
+2026-01-01 16:57:28,745 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:28,745 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:28,745 - utils.document_processor - INFO - Characters: 12,380
+2026-01-01 16:57:28,746 - utils.document_processor - INFO - Lines: 92
+2026-01-01 16:57:28,746 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:28,747 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:28,747 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:28,748 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:28,748 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:28,749 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:28,959 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:28,960 - openai._base_client - INFO - Retrying request to /chat/completions in 1.128000 seconds
+2026-01-01 16:57:35,596 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:35,601 - utils.llm_client - INFO - API call successful - Input tokens: 2868, Output tokens: 431, Total tokens: 3299
+2026-01-01 16:57:35,602 - utils.llm_client - INFO - Estimated cost: $0.0115
+2026-01-01 16:57:35,602 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:35,602 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:35,603 - utils.document_processor - INFO -   ✓ Summary length: 2152 chars
+2026-01-01 16:57:35,603 - utils.document_processor - INFO - ✓ Successfully processed: S02E03-en-1731507127.md
+2026-01-01 16:57:35,603 - utils.document_processor - INFO - Current summaries in list: 14
+2026-01-01 16:57:35,603 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:35,604 - utils.document_processor - INFO - DOCUMENT 15/31
+2026-01-01 16:57:35,604 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:35,604 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:35,604 - utils.document_processor - INFO - Processing: S2/S02E04-en-1731564333.md
+2026-01-01 16:57:35,604 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:35,605 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:35,605 - utils.document_processor - INFO - Characters: 15,002
+2026-01-01 16:57:35,605 - utils.document_processor - INFO - Lines: 118
+2026-01-01 16:57:35,605 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:35,606 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:35,606 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:35,606 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:35,606 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:35,606 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:35,817 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:35,818 - openai._base_client - INFO - Retrying request to /chat/completions in 2.728000 seconds
+2026-01-01 16:57:44,814 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:44,817 - utils.llm_client - INFO - API call successful - Input tokens: 3516, Output tokens: 580, Total tokens: 4096
+2026-01-01 16:57:44,817 - utils.llm_client - INFO - Estimated cost: $0.0146
+2026-01-01 16:57:44,818 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:44,818 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:44,819 - utils.document_processor - INFO -   ✓ Summary length: 2824 chars
+2026-01-01 16:57:44,819 - utils.document_processor - INFO - ✓ Successfully processed: S02E04-en-1731564333.md
+2026-01-01 16:57:44,820 - utils.document_processor - INFO - Current summaries in list: 15
+2026-01-01 16:57:44,821 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:44,821 - utils.document_processor - INFO - DOCUMENT 16/31
+2026-01-01 16:57:44,822 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:44,822 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:44,823 - utils.document_processor - INFO - Processing: S2/S02E05-en-1731659130.md
+2026-01-01 16:57:44,824 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:44,824 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:44,825 - utils.document_processor - INFO - Characters: 9,853
+2026-01-01 16:57:44,826 - utils.document_processor - INFO - Lines: 80
+2026-01-01 16:57:44,826 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:44,827 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:44,827 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:44,828 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:44,828 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:44,829 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:50,343 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:50,345 - utils.llm_client - INFO - API call successful - Input tokens: 2343, Output tokens: 423, Total tokens: 2766
+2026-01-01 16:57:50,346 - utils.llm_client - INFO - Estimated cost: $0.0101
+2026-01-01 16:57:50,346 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:50,346 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:50,346 - utils.document_processor - INFO -   ✓ Summary length: 2197 chars
+2026-01-01 16:57:50,347 - utils.document_processor - INFO - ✓ Successfully processed: S02E05-en-1731659130.md
+2026-01-01 16:57:50,347 - utils.document_processor - INFO - Current summaries in list: 16
+2026-01-01 16:57:50,347 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:50,347 - utils.document_processor - INFO - DOCUMENT 17/31
+2026-01-01 16:57:50,348 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:50,348 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:50,348 - utils.document_processor - INFO - Processing: S3/S03E01-en-1731912954.md
+2026-01-01 16:57:50,349 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:50,349 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:50,349 - utils.document_processor - INFO - Characters: 14,080
+2026-01-01 16:57:50,350 - utils.document_processor - INFO - Lines: 125
+2026-01-01 16:57:50,350 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:50,350 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:50,351 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:50,351 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:50,351 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:50,352 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:50,567 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:50,567 - openai._base_client - INFO - Retrying request to /chat/completions in 1.054000 seconds
+2026-01-01 16:57:59,471 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:57:59,475 - utils.llm_client - INFO - API call successful - Input tokens: 3368, Output tokens: 443, Total tokens: 3811
+2026-01-01 16:57:59,475 - utils.llm_client - INFO - Estimated cost: $0.0129
+2026-01-01 16:57:59,475 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:57:59,476 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:57:59,476 - utils.document_processor - INFO -   ✓ Summary length: 2485 chars
+2026-01-01 16:57:59,476 - utils.document_processor - INFO - ✓ Successfully processed: S03E01-en-1731912954.md
+2026-01-01 16:57:59,476 - utils.document_processor - INFO - Current summaries in list: 17
+2026-01-01 16:57:59,477 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:57:59,477 - utils.document_processor - INFO - DOCUMENT 18/31
+2026-01-01 16:57:59,477 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:57:59,477 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:57:59,478 - utils.document_processor - INFO - Processing: S3/S03E02-semantic-search-1732006990.md
+2026-01-01 16:57:59,478 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:57:59,478 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:57:59,479 - utils.document_processor - INFO - Characters: 15,283
+2026-01-01 16:57:59,479 - utils.document_processor - INFO - Lines: 150
+2026-01-01 16:57:59,479 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:57:59,479 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:57:59,480 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:57:59,480 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:57:59,481 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:57:59,481 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:57:59,698 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:57:59,699 - openai._base_client - INFO - Retrying request to /chat/completions in 0.160000 seconds
+2026-01-01 16:58:04,587 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:04,588 - utils.llm_client - INFO - API call successful - Input tokens: 3536, Output tokens: 388, Total tokens: 3924
+2026-01-01 16:58:04,589 - utils.llm_client - INFO - Estimated cost: $0.0127
+2026-01-01 16:58:04,589 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:04,589 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:04,590 - utils.document_processor - INFO -   ✓ Summary length: 1985 chars
+2026-01-01 16:58:04,590 - utils.document_processor - INFO - ✓ Successfully processed: S03E02-semantic-search-1732006990.md
+2026-01-01 16:58:04,591 - utils.document_processor - INFO - Current summaries in list: 18
+2026-01-01 16:58:04,591 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:04,591 - utils.document_processor - INFO - DOCUMENT 19/31
+2026-01-01 16:58:04,591 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:04,592 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:04,592 - utils.document_processor - INFO - Processing: S3/S03E03-en-1732084642.md
+2026-01-01 16:58:04,592 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:04,592 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:58:04,592 - utils.document_processor - INFO - Characters: 14,353
+2026-01-01 16:58:04,593 - utils.document_processor - INFO - Lines: 168
+2026-01-01 16:58:04,593 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:04,593 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:04,593 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:04,594 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:04,594 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:04,594 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:04,794 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:04,795 - openai._base_client - INFO - Retrying request to /chat/completions in 2.070000 seconds
+2026-01-01 16:58:11,583 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:11,588 - utils.llm_client - INFO - API call successful - Input tokens: 3455, Output tokens: 409, Total tokens: 3864
+2026-01-01 16:58:11,589 - utils.llm_client - INFO - Estimated cost: $0.0127
+2026-01-01 16:58:11,589 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:11,589 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:11,589 - utils.document_processor - INFO -   ✓ Summary length: 2131 chars
+2026-01-01 16:58:11,590 - utils.document_processor - INFO - ✓ Successfully processed: S03E03-en-1732084642.md
+2026-01-01 16:58:11,590 - utils.document_processor - INFO - Current summaries in list: 19
+2026-01-01 16:58:11,590 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:11,590 - utils.document_processor - INFO - DOCUMENT 20/31
+2026-01-01 16:58:11,591 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:11,591 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:11,591 - utils.document_processor - INFO - Processing: S3/S03E04-en-1732179240.md
+2026-01-01 16:58:11,591 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:11,591 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:58:11,592 - utils.document_processor - INFO - Characters: 13,512
+2026-01-01 16:58:11,592 - utils.document_processor - INFO - Lines: 130
+2026-01-01 16:58:11,592 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:11,592 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:11,592 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:11,593 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:11,593 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:11,593 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:11,797 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:11,799 - openai._base_client - INFO - Retrying request to /chat/completions in 2.782000 seconds
+2026-01-01 16:58:19,514 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:19,520 - utils.llm_client - INFO - API call successful - Input tokens: 3159, Output tokens: 396, Total tokens: 3555
+2026-01-01 16:58:19,520 - utils.llm_client - INFO - Estimated cost: $0.0119
+2026-01-01 16:58:19,520 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:19,520 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:19,521 - utils.document_processor - INFO -   ✓ Summary length: 2073 chars
+2026-01-01 16:58:19,521 - utils.document_processor - INFO - ✓ Successfully processed: S03E04-en-1732179240.md
+2026-01-01 16:58:19,521 - utils.document_processor - INFO - Current summaries in list: 20
+2026-01-01 16:58:19,521 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:19,521 - utils.document_processor - INFO - DOCUMENT 21/31
+2026-01-01 16:58:19,522 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:19,522 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:19,522 - utils.document_processor - INFO - Processing: S3/S03E05-en-1732262778.md
+2026-01-01 16:58:19,522 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:19,522 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:58:19,523 - utils.document_processor - INFO - Characters: 14,389
+2026-01-01 16:58:19,523 - utils.document_processor - INFO - Lines: 152
+2026-01-01 16:58:19,523 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:19,523 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:19,524 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:19,524 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:19,524 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:19,524 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:19,722 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:19,723 - openai._base_client - INFO - Retrying request to /chat/completions in 2.604000 seconds
+2026-01-01 16:58:28,053 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:28,057 - utils.llm_client - INFO - API call successful - Input tokens: 3489, Output tokens: 453, Total tokens: 3942
+2026-01-01 16:58:28,057 - utils.llm_client - INFO - Estimated cost: $0.0133
+2026-01-01 16:58:28,058 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:28,058 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:28,058 - utils.document_processor - INFO -   ✓ Summary length: 2132 chars
+2026-01-01 16:58:28,058 - utils.document_processor - INFO - ✓ Successfully processed: S03E05-en-1732262778.md
+2026-01-01 16:58:28,058 - utils.document_processor - INFO - Current summaries in list: 21
+2026-01-01 16:58:28,059 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:28,059 - utils.document_processor - INFO - DOCUMENT 22/31
+2026-01-01 16:58:28,059 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:28,059 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:28,060 - utils.document_processor - INFO - Processing: S4/S04E01-en-1732514635.md
+2026-01-01 16:58:28,060 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:28,060 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:58:28,060 - utils.document_processor - INFO - Characters: 19,041
+2026-01-01 16:58:28,060 - utils.document_processor - INFO - Lines: 200
+2026-01-01 16:58:28,061 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:28,061 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:28,061 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:28,061 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:28,062 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:28,062 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:28,259 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:28,259 - openai._base_client - INFO - Retrying request to /chat/completions in 3.936000 seconds
+2026-01-01 16:58:37,677 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:37,680 - utils.llm_client - INFO - API call successful - Input tokens: 4287, Output tokens: 420, Total tokens: 4707
+2026-01-01 16:58:37,680 - utils.llm_client - INFO - Estimated cost: $0.0149
+2026-01-01 16:58:37,680 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:37,681 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:37,681 - utils.document_processor - INFO -   ✓ Summary length: 2189 chars
+2026-01-01 16:58:37,681 - utils.document_processor - INFO - ✓ Successfully processed: S04E01-en-1732514635.md
+2026-01-01 16:58:37,682 - utils.document_processor - INFO - Current summaries in list: 22
+2026-01-01 16:58:37,682 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:37,682 - utils.document_processor - INFO - DOCUMENT 23/31
+2026-01-01 16:58:37,683 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:37,683 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:37,683 - utils.document_processor - INFO - Processing: S4/S04E02-en-1732607702.md
+2026-01-01 16:58:37,684 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:37,684 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:58:37,684 - utils.document_processor - INFO - Characters: 10,227
+2026-01-01 16:58:37,685 - utils.document_processor - INFO - Lines: 109
+2026-01-01 16:58:37,685 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:37,685 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:37,685 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:37,686 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:37,686 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:37,686 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:37,884 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:37,888 - openai._base_client - INFO - Retrying request to /chat/completions in 0.121000 seconds
+2026-01-01 16:58:43,995 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:43,998 - utils.llm_client - INFO - API call successful - Input tokens: 2609, Output tokens: 455, Total tokens: 3064
+2026-01-01 16:58:43,999 - utils.llm_client - INFO - Estimated cost: $0.0111
+2026-01-01 16:58:43,999 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:44,000 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:44,001 - utils.document_processor - INFO -   ✓ Summary length: 2397 chars
+2026-01-01 16:58:44,002 - utils.document_processor - INFO - ✓ Successfully processed: S04E02-en-1732607702.md
+2026-01-01 16:58:44,002 - utils.document_processor - INFO - Current summaries in list: 23
+2026-01-01 16:58:44,003 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:44,003 - utils.document_processor - INFO - DOCUMENT 24/31
+2026-01-01 16:58:44,004 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:44,004 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:44,005 - utils.document_processor - INFO - Processing: S4/S04E03-en-1732688272.md
+2026-01-01 16:58:44,005 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:44,006 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:58:44,006 - utils.document_processor - INFO - Characters: 12,043
+2026-01-01 16:58:44,007 - utils.document_processor - INFO - Lines: 107
+2026-01-01 16:58:44,007 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:44,008 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:44,008 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:44,009 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:44,009 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:44,010 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:48,695 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:58:48,697 - utils.llm_client - INFO - API call successful - Input tokens: 2809, Output tokens: 400, Total tokens: 3209
+2026-01-01 16:58:48,698 - utils.llm_client - INFO - Estimated cost: $0.0110
+2026-01-01 16:58:48,698 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:58:48,698 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:58:48,699 - utils.document_processor - INFO -   ✓ Summary length: 2052 chars
+2026-01-01 16:58:48,699 - utils.document_processor - INFO - ✓ Successfully processed: S04E03-en-1732688272.md
+2026-01-01 16:58:48,699 - utils.document_processor - INFO - Current summaries in list: 24
+2026-01-01 16:58:48,700 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:58:48,700 - utils.document_processor - INFO - DOCUMENT 25/31
+2026-01-01 16:58:48,701 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:58:48,701 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:58:48,701 - utils.document_processor - INFO - Processing: S4/S04E04-en-1732773579.md
+2026-01-01 16:58:48,702 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:58:48,703 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:58:48,703 - utils.document_processor - INFO - Characters: 18,525
+2026-01-01 16:58:48,703 - utils.document_processor - INFO - Lines: 180
+2026-01-01 16:58:48,704 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:58:48,704 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:58:48,704 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:58:48,705 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:58:48,705 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:58:48,705 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:58:48,917 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:58:48,918 - openai._base_client - INFO - Retrying request to /chat/completions in 5.282000 seconds
+2026-01-01 16:59:01,421 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:01,428 - utils.llm_client - INFO - API call successful - Input tokens: 4102, Output tokens: 450, Total tokens: 4552
+2026-01-01 16:59:01,429 - utils.llm_client - INFO - Estimated cost: $0.0148
+2026-01-01 16:59:01,430 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:01,431 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:01,431 - utils.document_processor - INFO -   ✓ Summary length: 2303 chars
+2026-01-01 16:59:01,431 - utils.document_processor - INFO - ✓ Successfully processed: S04E04-en-1732773579.md
+2026-01-01 16:59:01,431 - utils.document_processor - INFO - Current summaries in list: 25
+2026-01-01 16:59:01,431 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:01,432 - utils.document_processor - INFO - DOCUMENT 26/31
+2026-01-01 16:59:01,432 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:01,432 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:01,432 - utils.document_processor - INFO - Processing: S4/S04E05-en-1732864171.md
+2026-01-01 16:59:01,433 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:01,433 - utils.document_processor - INFO - File size: 0.01 MB
+2026-01-01 16:59:01,433 - utils.document_processor - INFO - Characters: 15,072
+2026-01-01 16:59:01,433 - utils.document_processor - INFO - Lines: 124
+2026-01-01 16:59:01,433 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:01,434 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:01,434 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:01,434 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:01,434 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:01,434 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:01,663 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:01,664 - openai._base_client - INFO - Retrying request to /chat/completions in 0.478000 seconds
+2026-01-01 16:59:07,489 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:07,493 - utils.llm_client - INFO - API call successful - Input tokens: 3425, Output tokens: 420, Total tokens: 3845
+2026-01-01 16:59:07,493 - utils.llm_client - INFO - Estimated cost: $0.0128
+2026-01-01 16:59:07,493 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:07,493 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:07,494 - utils.document_processor - INFO -   ✓ Summary length: 2218 chars
+2026-01-01 16:59:07,494 - utils.document_processor - INFO - ✓ Successfully processed: S04E05-en-1732864171.md
+2026-01-01 16:59:07,494 - utils.document_processor - INFO - Current summaries in list: 26
+2026-01-01 16:59:07,495 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:07,495 - utils.document_processor - INFO - DOCUMENT 27/31
+2026-01-01 16:59:07,495 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:07,495 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:07,496 - utils.document_processor - INFO - Processing: S5/S05E01-en-1733129253.md
+2026-01-01 16:59:07,496 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:07,496 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:59:07,496 - utils.document_processor - INFO - Characters: 21,717
+2026-01-01 16:59:07,497 - utils.document_processor - INFO - Lines: 188
+2026-01-01 16:59:07,497 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:07,497 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:07,497 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:07,497 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:07,498 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:07,498 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:07,712 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:07,713 - openai._base_client - INFO - Retrying request to /chat/completions in 5.122000 seconds
+2026-01-01 16:59:17,866 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:17,869 - utils.llm_client - INFO - API call successful - Input tokens: 4703, Output tokens: 370, Total tokens: 5073
+2026-01-01 16:59:17,870 - utils.llm_client - INFO - Estimated cost: $0.0155
+2026-01-01 16:59:17,870 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:17,871 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:17,872 - utils.document_processor - INFO -   ✓ Summary length: 1840 chars
+2026-01-01 16:59:17,872 - utils.document_processor - INFO - ✓ Successfully processed: S05E01-en-1733129253.md
+2026-01-01 16:59:17,873 - utils.document_processor - INFO - Current summaries in list: 27
+2026-01-01 16:59:17,874 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:17,875 - utils.document_processor - INFO - DOCUMENT 28/31
+2026-01-01 16:59:17,876 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:17,876 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:17,877 - utils.document_processor - INFO - Processing: S5/S05E02-en-1733195621.md
+2026-01-01 16:59:17,878 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:17,878 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:59:17,879 - utils.document_processor - INFO - Characters: 17,658
+2026-01-01 16:59:17,879 - utils.document_processor - INFO - Lines: 182
+2026-01-01 16:59:17,880 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:17,880 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:17,881 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:17,881 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:17,882 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:17,882 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:18,091 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:18,091 - openai._base_client - INFO - Retrying request to /chat/completions in 2.046000 seconds
+2026-01-01 16:59:26,121 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:26,126 - utils.llm_client - INFO - API call successful - Input tokens: 4105, Output tokens: 461, Total tokens: 4566
+2026-01-01 16:59:26,127 - utils.llm_client - INFO - Estimated cost: $0.0149
+2026-01-01 16:59:26,128 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:26,128 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:26,129 - utils.document_processor - INFO -   ✓ Summary length: 2399 chars
+2026-01-01 16:59:26,130 - utils.document_processor - INFO - ✓ Successfully processed: S05E02-en-1733195621.md
+2026-01-01 16:59:26,131 - utils.document_processor - INFO - Current summaries in list: 28
+2026-01-01 16:59:26,131 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:26,132 - utils.document_processor - INFO - DOCUMENT 29/31
+2026-01-01 16:59:26,133 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:26,134 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:26,135 - utils.document_processor - INFO - Processing: S5/S05E03-en-1733294640.md
+2026-01-01 16:59:26,135 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:26,136 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:59:26,137 - utils.document_processor - INFO - Characters: 22,304
+2026-01-01 16:59:26,138 - utils.document_processor - INFO - Lines: 199
+2026-01-01 16:59:26,139 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:26,139 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:26,140 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:26,141 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:26,142 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:26,143 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:26,371 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:26,372 - openai._base_client - INFO - Retrying request to /chat/completions in 5.880000 seconds
+2026-01-01 16:59:38,330 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:38,337 - utils.llm_client - INFO - API call successful - Input tokens: 4851, Output tokens: 380, Total tokens: 5231
+2026-01-01 16:59:38,337 - utils.llm_client - INFO - Estimated cost: $0.0159
+2026-01-01 16:59:38,338 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:38,338 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:38,339 - utils.document_processor - INFO -   ✓ Summary length: 1960 chars
+2026-01-01 16:59:38,339 - utils.document_processor - INFO - ✓ Successfully processed: S05E03-en-1733294640.md
+2026-01-01 16:59:38,339 - utils.document_processor - INFO - Current summaries in list: 29
+2026-01-01 16:59:38,340 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:38,340 - utils.document_processor - INFO - DOCUMENT 30/31
+2026-01-01 16:59:38,341 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:38,341 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:38,341 - utils.document_processor - INFO - Processing: S5/S05E04-en-1733386907.md
+2026-01-01 16:59:38,342 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:38,342 - utils.document_processor - INFO - File size: 0.02 MB
+2026-01-01 16:59:38,343 - utils.document_processor - INFO - Characters: 22,841
+2026-01-01 16:59:38,343 - utils.document_processor - INFO - Lines: 167
+2026-01-01 16:59:38,343 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:38,344 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:38,344 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:38,344 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:38,345 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:38,345 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:38,548 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:38,550 - openai._base_client - INFO - Retrying request to /chat/completions in 5.420000 seconds
+2026-01-01 16:59:50,360 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 16:59:50,365 - utils.llm_client - INFO - API call successful - Input tokens: 4866, Output tokens: 448, Total tokens: 5314
+2026-01-01 16:59:50,365 - utils.llm_client - INFO - Estimated cost: $0.0166
+2026-01-01 16:59:50,365 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 16:59:50,366 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 16:59:50,366 - utils.document_processor - INFO -   ✓ Summary length: 2463 chars
+2026-01-01 16:59:50,366 - utils.document_processor - INFO - ✓ Successfully processed: S05E04-en-1733386907.md
+2026-01-01 16:59:50,366 - utils.document_processor - INFO - Current summaries in list: 30
+2026-01-01 16:59:50,367 - utils.document_processor - INFO - 
+######################################################################
+2026-01-01 16:59:50,367 - utils.document_processor - INFO - DOCUMENT 31/31
+2026-01-01 16:59:50,367 - utils.document_processor - INFO - ######################################################################
+2026-01-01 16:59:50,368 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 16:59:50,368 - utils.document_processor - INFO - Processing: S5/S05E05-en-1733443399.md
+2026-01-01 16:59:50,368 - utils.document_processor - INFO - ======================================================================
+2026-01-01 16:59:50,369 - utils.document_processor - INFO - File size: 0.03 MB
+2026-01-01 16:59:50,369 - utils.document_processor - INFO - Characters: 30,408
+2026-01-01 16:59:50,369 - utils.document_processor - INFO - Lines: 284
+2026-01-01 16:59:50,369 - utils.document_processor - INFO - Step 1/3: Chunking text...
+2026-01-01 16:59:50,370 - utils.text_chunker - INFO - Text fits in single chunk
+2026-01-01 16:59:50,370 - utils.document_processor - INFO -   ✓ Created 1 chunk(s)
+2026-01-01 16:59:50,370 - utils.document_processor - INFO - Step 2/3: Analyzing with LLM...
+2026-01-01 16:59:50,371 - utils.llm_client - INFO - Processing chunk 1/1
+2026-01-01 16:59:50,371 - utils.llm_client - INFO - Calling OpenAI API (attempt 1/3)
+2026-01-01 16:59:50,597 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-01-01 16:59:50,598 - openai._base_client - INFO - Retrying request to /chat/completions in 7.918000 seconds
+2026-01-01 17:00:07,124 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-01 17:00:07,129 - utils.llm_client - INFO - API call successful - Input tokens: 6946, Output tokens: 466, Total tokens: 7412
+2026-01-01 17:00:07,130 - utils.llm_client - INFO - Estimated cost: $0.0220
+2026-01-01 17:00:07,130 - utils.document_processor - INFO -   ✓ Analyzed 1/1 chunks
+2026-01-01 17:00:07,130 - utils.document_processor - INFO - Step 3/3: Consolidating results...
+2026-01-01 17:00:07,130 - utils.document_processor - INFO -   ✓ Summary length: 2178 chars
+2026-01-01 17:00:07,131 - utils.document_processor - INFO - ✓ Successfully processed: S05E05-en-1733443399.md
+2026-01-01 17:00:07,131 - utils.document_processor - INFO - Current summaries in list: 31
+2026-01-01 17:00:07,131 - utils.document_processor - INFO - 
+======================================================================
+2026-01-01 17:00:07,131 - utils.document_processor - INFO - BATCH PROCESSING COMPLETED
+2026-01-01 17:00:07,132 - utils.document_processor - INFO - ======================================================================
+2026-01-01 17:00:07,132 - utils.document_processor - INFO - Files processed: 31
+2026-01-01 17:00:07,132 - utils.document_processor - INFO - Summaries collected: 31
+2026-01-01 17:00:07,132 - utils.document_processor - INFO - ✓ All 31 summaries collected
+2026-01-01 17:00:07,133 - utils.document_processor - INFO - ======================================================================
+
+2026-01-01 17:00:07,133 - __main__ - INFO - 
+✓ All documents processed
+
+2026-01-01 17:00:07,134 - __main__ - INFO - 
+======================================================================
+2026-01-01 17:00:07,134 - __main__ - INFO - VERIFICATION CHECKPOINT - SUMMARIES COLLECTED
+2026-01-01 17:00:07,134 - __main__ - INFO - ======================================================================
+2026-01-01 17:00:07,134 - __main__ - INFO - Total summaries in list: 31
+2026-01-01 17:00:07,134 - __main__ - INFO -   [1] S00E01.md: 2676 chars, status=success
+2026-01-01 17:00:07,135 - __main__ - INFO -   [2] S00E02.md: 2444 chars, status=success
+2026-01-01 17:00:07,135 - __main__ - INFO -   [3] S00E03.md: 2522 chars, status=success
+2026-01-01 17:00:07,135 - __main__ - INFO -   [4] S00E04.md: 2451 chars, status=success
+2026-01-01 17:00:07,135 - __main__ - INFO -   [5] S00E05.md: 2511 chars, status=success
+2026-01-01 17:00:07,136 - __main__ - INFO -   [6] S01E01-1730570369.md: 2238 chars, status=success
+2026-01-01 17:00:07,136 - __main__ - INFO -   [7] s01e01-interaction-with-a-large-language-model-1730712780.md: 2280 chars, status=success
+2026-01-01 17:00:07,136 - __main__ - INFO -   [8] S01E02-custom-data-1730734993.md: 2772 chars, status=success
+2026-01-01 17:00:07,136 - __main__ - INFO -   [9] s01e03-limits-1730872641.md: 2372 chars, status=success
+2026-01-01 17:00:07,137 - __main__ - INFO -   [10] s01e04-optimization-1730967180.md: 2249 chars, status=success
+2026-01-01 17:00:07,137 - __main__ - INFO -   [11] s01e05-production-1731044379.md: 2363 chars, status=success
+2026-01-01 17:00:07,137 - __main__ - INFO -   [12] S02E01-en-1731281030.md: 2520 chars, status=success
+2026-01-01 17:00:07,137 - __main__ - INFO -   [13] S02E02-en-1731391160.md: 2541 chars, status=success
+2026-01-01 17:00:07,138 - __main__ - INFO -   [14] S02E03-en-1731507127.md: 2152 chars, status=success
+2026-01-01 17:00:07,138 - __main__ - INFO -   [15] S02E04-en-1731564333.md: 2824 chars, status=success
+2026-01-01 17:00:07,138 - __main__ - INFO -   [16] S02E05-en-1731659130.md: 2197 chars, status=success
+2026-01-01 17:00:07,138 - __main__ - INFO -   [17] S03E01-en-1731912954.md: 2485 chars, status=success
+2026-01-01 17:00:07,138 - __main__ - INFO -   [18] S03E02-semantic-search-1732006990.md: 1985 chars, status=success
+2026-01-01 17:00:07,139 - __main__ - INFO -   [19] S03E03-en-1732084642.md: 2131 chars, status=success
+2026-01-01 17:00:07,139 - __main__ - INFO -   [20] S03E04-en-1732179240.md: 2073 chars, status=success
+2026-01-01 17:00:07,139 - __main__ - INFO -   [21] S03E05-en-1732262778.md: 2132 chars, status=success
+2026-01-01 17:00:07,139 - __main__ - INFO -   [22] S04E01-en-1732514635.md: 2189 chars, status=success
+2026-01-01 17:00:07,139 - __main__ - INFO -   [23] S04E02-en-1732607702.md: 2397 chars, status=success
+2026-01-01 17:00:07,140 - __main__ - INFO -   [24] S04E03-en-1732688272.md: 2052 chars, status=success
+2026-01-01 17:00:07,140 - __main__ - INFO -   [25] S04E04-en-1732773579.md: 2303 chars, status=success
+2026-01-01 17:00:07,140 - __main__ - INFO -   [26] S04E05-en-1732864171.md: 2218 chars, status=success
+2026-01-01 17:00:07,140 - __main__ - INFO -   [27] S05E01-en-1733129253.md: 1840 chars, status=success
+2026-01-01 17:00:07,141 - __main__ - INFO -   [28] S05E02-en-1733195621.md: 2399 chars, status=success
+2026-01-01 17:00:07,141 - __main__ - INFO -   [29] S05E03-en-1733294640.md: 1960 chars, status=success
+2026-01-01 17:00:07,141 - __main__ - INFO -   [30] S05E04-en-1733386907.md: 2463 chars, status=success
+2026-01-01 17:00:07,141 - __main__ - INFO -   [31] S05E05-en-1733443399.md: 2178 chars, status=success
+2026-01-01 17:00:07,142 - __main__ - INFO - 
+Summary status: ✓ Valid: 31
+2026-01-01 17:00:07,142 - __main__ - INFO - ======================================================================
+
+2026-01-01 17:00:07,142 - __main__ - INFO - [4/4] Generating final output...
+2026-01-01 17:00:07,142 - utils.response_formatter - INFO - Formatting 31 summaries into Markdown
+2026-01-01 17:00:07,142 - utils.response_formatter - INFO - Grouped into 6 folders: ['S0', 'S1', 'S2', 'S3', 'S4', 'S5']
+2026-01-01 17:00:07,143 - utils.response_formatter - INFO - Final output length: 78418 characters
+2026-01-01 17:00:07,143 - utils.response_formatter - INFO - Total documents in output: 31
+2026-01-01 17:00:07,144 - __main__ - INFO - ✓ Formatting complete
+2026-01-01 17:00:07,144 - __main__ - INFO - 
+======================================================================
+2026-01-01 17:00:07,144 - __main__ - INFO - VERIFICATION CHECKPOINT - FORMATTED OUTPUT
+2026-01-01 17:00:07,144 - __main__ - INFO - ======================================================================
+2026-01-01 17:00:07,145 - __main__ - INFO - Expected documents: 31
+2026-01-01 17:00:07,145 - __main__ - INFO - Document headers found: 31
+2026-01-01 17:00:07,145 - __main__ - INFO - ✓ PASS: All documents present
+2026-01-01 17:00:07,146 - __main__ - INFO - ======================================================================
+
+2026-01-01 17:00:07,146 - __main__ - INFO - Saving output to: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Analysis Output\course_summary.md
+2026-01-01 17:00:07,146 - utils.response_formatter - INFO - Saving output to: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Analysis Output\course_summary.md
+2026-01-01 17:00:07,146 - utils.response_formatter - INFO - Content length: 78418 characters
+2026-01-01 17:00:07,148 - utils.response_formatter - INFO - ✓ Output saved successfully
+2026-01-01 17:00:07,148 - utils.response_formatter - INFO -   Characters written: 78418
+2026-01-01 17:00:07,148 - utils.response_formatter - INFO -   File size: 78.21 KB
+2026-01-01 17:00:07,148 - utils.response_formatter - INFO -   Location: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Analysis Output\course_summary.md
+2026-01-01 17:00:07,162 - utils.response_formatter - INFO - ✓ Content verified - file integrity confirmed
+2026-01-01 17:00:07,162 - __main__ - INFO - 
+======================================================================
+2026-01-01 17:00:07,162 - __main__ - INFO - PROCESSING STATISTICS
+2026-01-01 17:00:07,163 - __main__ - INFO - ======================================================================
+2026-01-01 17:00:07,163 - __main__ - INFO - Total documents: 31
+2026-01-01 17:00:07,163 - __main__ - INFO -   ✓ Successfully processed: 31
+2026-01-01 17:00:07,163 - __main__ - INFO - 
+Documents by folder:
+2026-01-01 17:00:07,163 - __main__ - INFO -   S0: 5 document(s)
+2026-01-01 17:00:07,164 - __main__ - INFO -   S1: 6 document(s)
+2026-01-01 17:00:07,164 - __main__ - INFO -   S2: 5 document(s)
+2026-01-01 17:00:07,164 - __main__ - INFO -   S3: 5 document(s)
+2026-01-01 17:00:07,165 - __main__ - INFO -   S4: 5 document(s)
+2026-01-01 17:00:07,165 - __main__ - INFO -   S5: 5 document(s)
+2026-01-01 17:00:07,166 - __main__ - INFO - ======================================================================
+2026-01-01 17:00:07,166 - __main__ - INFO - 
+======================================================================
+2026-01-01 17:00:07,167 - __main__ - INFO - ✓ PROCESSING COMPLETE!
+2026-01-01 17:00:07,167 - __main__ - INFO - ======================================================================
+2026-01-01 17:00:07,168 - __main__ - INFO - 
+📄 Output file: D:\Projects\AI Devs 3\AI Devs 3\Lekcje i zadania\Analysis Output\course_summary.md
+2026-01-01 17:00:07,169 - __main__ - INFO - 📊 Total documents: 31
+2026-01-01 17:00:07,169 - __main__ - INFO - 📝 Format: MARKDOWN
+2026-01-01 17:00:07,169 - __main__ - INFO - 
+You can now review the analysis.
+2026-01-01 17:00:07,170 - __main__ - INFO - ======================================================================
+

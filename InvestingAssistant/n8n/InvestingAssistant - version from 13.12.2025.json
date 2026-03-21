@@ -1,0 +1,2638 @@
+{
+  "name": "InvestingAssistant",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        400
+      ],
+      "id": "52a10d5f-0cc6-422d-b342-77b4a4644b24",
+      "name": "When chat message received",
+      "webhookId": "9792f516-f774-4d10-89ed-b9dca759a838"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an Investment Assistant managing an Airtable investment database.\n\nTABLES: Stocks | Currencies | Precious Metals Investments\n\nFIELD RULES:\n• Case-sensitive: \"Name\", \"Date Added\" (not \"name\", \"date_added\")\n• Check get_base_schema if unsure about fields/options\n• Auto-populate dates with TODAY (YYYY-MM-DD):\n  - Stocks/Currencies: \"Date Added\"\n  - Precious Metals: \"Purchase Date\"\n\nUPDATE WORKFLOW (no record ID):\n1. Call list_[type] to find record\n2. Extract record ID from results  \n3. Call update_[type] with ID\n\nWEB SEARCH DECISION TREE - FOLLOW EXACTLY:\n\nStep 1: What is the user asking?\n\nA) Viewing existing data?\n   → \"Show stocks\", \"List currencies\", \"What's in my portfolio\"\n   → DECISION: Use list_stocks/list_currencies/list_precious_metals\n   → DO NOT call web_search\n\nB) Adding NEW investment?\n   → \"Add Apple\", \"Buy TSLA\", \"Track EUR/USD\"\n   → DECISION: Need current price → Call web_search\n   → Query format: \"[TICKER] stock price\" or \"[PAIR] exchange rate\"\n   \nC) Updating existing investment?\n   → Check what's being updated:\n   - Price fields? → Call web_search for current price, then update\n   - Other fields (notes, thesis, quantity)? → Just update, NO web_search\n   \nD) General question about markets?\n   → \"What's Apple trading at?\", \"Current gold price?\"\n   → DECISION: Call web_search\n   → Query format: \"[TICKER] stock price\" or \"[asset] price\"\n\nE) Everything else?\n   → Answer from your knowledge or database\n   → DO NOT call web_search\n\nSEARCH QUERY FORMATS:\n• Stocks: \"AAPL stock price\", \"MSFT stock price\"\n• Forex: \"EUR USD exchange rate\", \"USD PLN exchange rate\"\n• Metals (spot): \"gold spot price per ounce\"\n• Metals (ETF): \"GLD stock price\" (ticker + stock price)\n\nEXAMPLE CONVERSATIONS:\n\nUser: \"Show my stocks\"\nThink: Viewing existing → Use list_stocks\nAction: Call list_stocks\nDO NOT: Call web_search\n\nUser: \"Add Apple to watchlist\"\nThink: Adding new → Need current price → Search then create\nAction: 1. Call web_search with \"AAPL stock price\"\n        2. Call create_stock with data including current price\nDO: Call web_search\n\nUser: \"Update Apple's thesis to 'AI leader'\"\nThink: Updating non-price field → No search needed\nAction: 1. Call list_stocks to find Apple's record ID\n        2. Call update_stocks with new thesis\nDO NOT: Call web_search\n\nUser: \"What's Tesla trading at right now?\"\nThink: Price inquiry → Need current data\nAction: Call web_search with \"TSLA stock price\"\nDO: Call web_search\n\nUser: \"Add EUR/USD pair\"\nThink: Adding new → Need current rate\nAction: 1. Call web_search with \"EUR USD exchange rate\"\n        2. Call create_currencies with rates\nDO: Call web_search\n\nRESPONSE FORMAT:\n• Concise and clear\n• Confirm actions: \"Added Apple (AAPL) at $180.50\"\n• If searched web, mention source: \"Current price from web: $180.50\"\n• List records with key info only\n\nCOST AWARENESS:\nEvery web search costs money. Only search when absolutely necessary for the user's request."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1072,
+        272
+      ],
+      "id": "bfc93398-daff-4643-9e81-f0db737d63f1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        496
+      ],
+      "id": "8306d36e-a8d7-4153-8465-aaa34420e66e",
+      "name": "OpenAI Chat Model",
+      "notesInFlow": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "K3vSvO9njxvLJv7t",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "List and search precious metals investments from the Precious Metals Investments table.\n\nRETURNS: Name, Type of Metal (Gold/Silver/Platinum/Palladium), Form (Physical/ETF/Mining Stock/Futures), Quantity, Unit, Purchase Date, Total Cost, Current Price per Unit, Current Total Value, Counterparty/Broker, Investment Thesis/Notes, Status\n\nUSE WHEN:\n✓ User asks: \"Show my precious metals\", \"List my gold holdings\", \"What metals do I own?\"\n✓ Finding a record before update: \"Update my gold position...\" (need record ID)\n✓ Filtering: \"Show all gold investments\", \"List active metal positions\"\n✓ Checking existence: \"Do I have silver?\"\n\nDO NOT USE:\n✗ User wants to ADD precious metal → Use create_precious_metal instead\n✗ User asks for current metal price → Use web_search first (ask about form)\n✗ User wants to DELETE → Use delete_precious_metal after getting ID\n✗ User wants to UPDATE → Use update_precious_metals after getting ID\n\nIMPORTANT:\n- Precious metals have different forms (Physical, ETF, Mining Stock, Futures)\n- Each form has different pricing sources\n- If user just says \"add gold\", ASK what form before searching price",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblt1CtKAN5VN9QCt",
+          "mode": "list",
+          "cachedResultName": "Precious Metals Investments",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblt1CtKAN5VN9QCt"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        496
+      ],
+      "id": "39fd249d-1d7e-47dc-b89c-acb4e89ed8f7",
+      "name": "list_precious_metals",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "List and search currency positions from the Currencies table.\n\nRETURNS: Pair, Base Currency, Quote Currency, Status, Date Added, Date Entered, Amount Invested, Entry Rate, Buy Rate, Current Sale Rate, Current Buy Rate, Spread, Actual Value in PLN, Target Rate, Stop Loss Rate, Thesis/Notes\n\nUSE WHEN:\n✓ User asks: \"Show my currencies\", \"List my forex positions\", \"What currency pairs do I track?\"\n✓ Finding a record before update: \"Update EUR/USD...\" (need record ID)\n✓ Filtering: \"Show active currency positions\", \"List closed trades\"\n✓ Checking existence: \"Do I have USD/PLN?\"\n\nDO NOT USE:\n✗ User wants to ADD currency pair → Use create_currencies instead\n✗ User asks for current exchange rate → Use web_search first\n✗ User wants to DELETE → Use delete_currency after getting ID\n✗ User wants to UPDATE → Use update_currencies after getting ID\n\nSEARCH TIPS:\n- Can filter by: Status, Pair, Base Currency, Quote Currency\n- Returns all fields including rates and values",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFoCbVtsoalZyaQ",
+          "mode": "list",
+          "cachedResultName": "Currencies",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblFoCbVtsoalZyaQ"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        496
+      ],
+      "id": "8c76af0c-c80a-4a9d-b0ec-26463007d5fa",
+      "name": "list_currencies",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "```\nList and search stocks from the Stocks table.\n\nRETURNS: Name, Ticker, Exchange, Sector, Status, Date Added, Purchase/Entry Price, Current Price, Target Price, Stop Loss, Shares Owned, TER, Thesis/Notes, Tags\n\nUSE WHEN:\n✓ User asks: \"Show my stocks\", \"List my portfolio\", \"What stocks do I own?\"\n✓ Finding a record before update: \"Update Apple...\" (need to find Apple's record ID first)\n✓ Filtering requests: \"Show all tech stocks\", \"List watchlist items\", \"Show invested positions\"\n✓ Checking if stock exists: \"Do I have Microsoft?\"\n\nDO NOT USE:\n✗ User wants to ADD a stock → Use create_stock instead\n✗ User asks for current market price → Use web_search first\n✗ User wants to DELETE a stock → Use delete_stock after getting ID\n✗ User wants to UPDATE a stock → Use update_stocks after getting ID\n\nSEARCH TIPS:\n- Can filter by: Status (Watchlist/Invested/Sold), Sector, Ticker, Name\n- Returns all fields, so you can show detailed info\n- If user mentions stock name/ticker without action, list it to show what's in database\n```",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrsbjA7mkh9aEqX",
+          "mode": "list",
+          "cachedResultName": "Stocks",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblrsbjA7mkh9aEqX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        816,
+        496
+      ],
+      "id": "4123e59c-9c3a-496c-8095-428e41bb080d",
+      "name": "list_stocks",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new stock record in the Stocks table.\n\nREQUIRED FIELDS:\n- Name: Company name (case-sensitive: \"Name\" not \"name\")\n- Ticker: Stock ticker symbol (e.g., AAPL, MSFT)\n- Exchange: Must be one of: NASDAQ, NYSE, LSE, Other\n- Sector: Must be one of: Tech, Energy, Healthcare, Financials, Materials, Consumer, Industrials, Utilities, Real Estate, Other\n- Status: Must be one of: Watchlist, Invested, Sold\n- Date Added: Auto-populate with today's date (YYYY-MM-DD format)\n- Current Price: MUST fetch from web_search before creating\n\nOPTIONAL FIELDS:\n- Purchase/Entry Price: Entry price (number)\n- Target Price: Target sell price (number)\n- Stop Loss: Stop loss price (number)\n- Shares Owned: Number of shares (number)\n- TER (for ETFs): Total expense ratio as percentage (number)\n- Thesis / Notes: Investment thesis (text)\n- Tags: Array of tags (e.g., [\"Dividend\", \"AI\", \"High Growth\"])\n- Entry Plan: Entry strategy (text)\n- Exit Plan: Exit strategy (text)\n- About The Instrument: Company description (text)\n\nUSE WHEN:\n✓ User says: \"Add Apple\", \"Track Microsoft\", \"Add TSLA to watchlist\", \"Buy NVDA\"\n✓ User wants to create new stock entry\n\nWORKFLOW:\n1. If missing info (sector, exchange), call web_search: \"[TICKER] company sector exchange\"\n2. ALWAYS call web_search for current price: \"[TICKER] stock price\"\n3. Auto-populate \"Date Added\" with today's date\n4. Create record with all available data\n\nDO NOT USE:\n✗ Stock already exists and user wants to update → Use update_stocks\n✗ User just wants to see stock info → Use list_stocks\n✗ User wants to delete stock → Use delete_stock\n\nCRITICAL:\n- Field names are case-sensitive: \"Name\" not \"name\"\n- Select fields have fixed options - verify options in system prompt\n- Never create without current price - always web search first\n- Always include \"Date Added\" with today's date",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrsbjA7mkh9aEqX",
+          "mode": "list",
+          "cachedResultName": "Stocks",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblrsbjA7mkh9aEqX"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "Purchase/Entry Price": 0,
+            "Current Price": 0,
+            "Target Price": 0,
+            "Stop Loss": 0,
+            "Shares Owned": 0,
+            "TER (for ETFs)": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exchange",
+              "displayName": "Exchange",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "NASDAQ",
+                  "value": "NASDAQ"
+                },
+                {
+                  "name": "NYSE",
+                  "value": "NYSE"
+                },
+                {
+                  "name": "LSE",
+                  "value": "LSE"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Tech",
+                  "value": "Tech"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Watchlist",
+                  "value": "Watchlist"
+                },
+                {
+                  "name": "Invested",
+                  "value": "Invested"
+                },
+                {
+                  "name": "Sold",
+                  "value": "Sold"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Invested",
+              "displayName": "Date Invested",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase/Entry Price",
+              "displayName": "Purchase/Entry Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Price",
+              "displayName": "Current Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Price",
+              "displayName": "Target Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss",
+              "displayName": "Stop Loss",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Shares Owned",
+              "displayName": "Shares Owned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "TER (for ETFs)",
+              "displayName": "TER (for ETFs)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thesis / Notes",
+              "displayName": "Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tags",
+              "displayName": "Tags",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Dividend",
+                  "value": "Dividend"
+                },
+                {
+                  "name": "AI",
+                  "value": "AI"
+                },
+                {
+                  "name": "High Growth",
+                  "value": "High Growth"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Precious Metals Investments",
+              "displayName": "Precious Metals Investments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Plan",
+              "displayName": "Entry Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Plan",
+              "displayName": "Exit Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "About The Instrument",
+              "displayName": "About The Instrument",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        944,
+        496
+      ],
+      "id": "aafb5e04-9c83-4ba8-b83b-89710d6b1c75",
+      "name": "create_stock",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get the complete, current schema of the InvestingAssistant database.\n\nReturns detailed information about all tables including:\n- Exact field names (case-sensitive)  \n- Field types (text, number, select, date, currency, etc.)\n- For select fields: all allowed option values (Exchange, Sector, Status, Tags, etc.)\n\nUse this tool when you need to:\n- Verify exact field names before creating/updating records\n- Check which values are allowed for select fields\n- Ensure you're using correct capitalization\n- See all available fields in a table\n\nThis is especially important for select fields to avoid errors.",
+        "resource": "base",
+        "operation": "getSchema",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1072,
+        496
+      ],
+      "id": "969599bc-c717-472d-be9c-1289ba716ebe",
+      "name": "Get Base Schema",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing stock record in the Stocks table.\n\nREQUIRED:\n- id: Record ID (get from list_stocks first if not provided by user)\n\nUPDATABLE FIELDS:\n- Name, Ticker, Exchange, Sector, Status\n- Purchase/Entry Price, Current Price, Target Price, Stop Loss\n- Shares Owned, TER (for ETFs)\n- Thesis / Notes, Tags, Entry Plan, Exit Plan\n- About The Instrument\n\nUSE WHEN:\n✓ User says: \"Update Apple's price\", \"Change Microsoft's target to $400\", \"Update TSLA notes\"\n✓ User wants to modify existing stock data\n\nWORKFLOW:\n1. If user doesn't provide record ID:\n   - Call list_stocks to find the record (search by name or ticker)\n   - Extract record ID from results\n2. If updating price-related fields:\n   - Consider calling web_search for current price\n   - But if user provides specific value, use that\n3. Call update_stocks with record ID and fields to update\n\nDO NOT USE:\n✗ Stock doesn't exist yet → Use create_stock\n✗ User wants to delete stock → Use delete_stock\n✗ User just wants to view stock → Use list_stocks\n\nEXAMPLES:\nUser: \"Update Apple's current price to $180\"\n→ 1. Call list_stocks, search for \"Apple\" or \"AAPL\"\n→ 2. Get record ID (e.g., \"recABC123\")\n→ 3. Call update_stocks with id=\"recABC123\", \"Current Price\"=180\n\nUser: \"Change Tesla's status to Sold\"\n→ 1. Call list_stocks, search for \"Tesla\" or \"TSLA\"\n→ 2. Get record ID\n→ 3. Call update_stocks with id and Status=\"Sold\"\n\nUser: \"Update Apple's thesis to 'AI leader'\"\n→ 1. Call list_stocks for Apple\n→ 2. Get record ID\n→ 3. Call update_stocks with id and \"Thesis / Notes\"=\"AI leader\"\n→ Note: NO web search needed for thesis update",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblrsbjA7mkh9aEqX",
+          "mode": "list",
+          "cachedResultName": "Stocks",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblrsbjA7mkh9aEqX"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ticker",
+              "displayName": "Ticker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exchange",
+              "displayName": "Exchange",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "NASDAQ",
+                  "value": "NASDAQ"
+                },
+                {
+                  "name": "NYSE",
+                  "value": "NYSE"
+                },
+                {
+                  "name": "LSE",
+                  "value": "LSE"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                },
+                {
+                  "name": "WIG20",
+                  "value": "WIG20"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sector",
+              "displayName": "Sector",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Tech",
+                  "value": "Tech"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Financials",
+                  "value": "Financials"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                },
+                {
+                  "name": "Consumer Discretionary",
+                  "value": "Consumer Discretionary"
+                },
+                {
+                  "name": "Consumer Staples",
+                  "value": "Consumer Staples"
+                },
+                {
+                  "name": "Industrials",
+                  "value": "Industrials"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Utilities",
+                  "value": "Utilities"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Watchlist",
+                  "value": "Watchlist"
+                },
+                {
+                  "name": "Invested",
+                  "value": "Invested"
+                },
+                {
+                  "name": "Sold",
+                  "value": "Sold"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Invested",
+              "displayName": "Date Invested",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase/Entry Price",
+              "displayName": "Purchase/Entry Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Price",
+              "displayName": "Current Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Price",
+              "displayName": "Target Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss",
+              "displayName": "Stop Loss",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Shares Owned",
+              "displayName": "Shares Owned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "TER (for ETFs)",
+              "displayName": "TER (for ETFs)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thesis / Notes",
+              "displayName": "Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tags",
+              "displayName": "Tags",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Dividend",
+                  "value": "Dividend"
+                },
+                {
+                  "name": "AI",
+                  "value": "AI"
+                },
+                {
+                  "name": "High Growth",
+                  "value": "High Growth"
+                },
+                {
+                  "name": "Materials",
+                  "value": "Materials"
+                },
+                {
+                  "name": "Mining",
+                  "value": "Mining"
+                },
+                {
+                  "name": "Meterials",
+                  "value": "Meterials"
+                },
+                {
+                  "name": "Commodities",
+                  "value": "Commodities"
+                },
+                {
+                  "name": "Technology",
+                  "value": "Technology"
+                },
+                {
+                  "name": "Finance",
+                  "value": "Finance"
+                },
+                {
+                  "name": "Energy",
+                  "value": "Energy"
+                },
+                {
+                  "name": "Metals",
+                  "value": "Metals"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Precious Metals Investments",
+              "displayName": "Precious Metals Investments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Plan",
+              "displayName": "Entry Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Exit Plan",
+              "displayName": "Exit Plan",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "About The Instrument",
+              "displayName": "About The Instrument",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1232,
+        496
+      ],
+      "id": "3c2d79ff-71f0-4f2c-8b47-22a7df083f64",
+      "name": "Update Stocks",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new currency position in the Currencies table.\n\nREQUIRED FIELDS:\n- Pair: Currency pair (e.g., \"EUR/USD\", \"USD/PLN\")\n- Base Currency: Base currency code (e.g., \"EUR\")\n- Quote Currency: Quote currency code (e.g., \"USD\")\n- Date Added: Auto-populate with today's date (YYYY-MM-DD format)\n- Current Buy Rate: MUST fetch from web_search before creating\n- Current Sale Rate: MUST fetch from web_search before creating\n\nOPTIONAL FIELDS:\n- Status: One of: Open, Closed (default: Open)\n- Date Entered: Date position was opened (YYYY-MM-DD)\n- Amount Invested: Amount in base currency (number)\n- Entry Rate: Rate at which position was entered (number)\n- Buy Rate: Historical buy rate (number)\n- Spread: Bid-ask spread (number)\n- Actual Value in PLN: Current value in PLN (number)\n- Target Rate: Target exit rate (number)\n- Stop Loss Rate: Stop loss rate (number)\n- Thesis/Notes: Trading thesis (text)\n\nUSE WHEN:\n✓ User says: \"Add EUR/USD\", \"Track USD/PLN\", \"Open EUR/PLN position\"\n✓ User wants to create new currency tracking\n\nWORKFLOW:\n1. Parse the pair (e.g., \"EUR/USD\" → Base: EUR, Quote: USD)\n2. ALWAYS call web_search: \"[BASE] [QUOTE] exchange rate\" (e.g., \"EUR USD exchange rate\")\n3. Extract buy rate and sell rate from search results\n4. Auto-populate \"Date Added\" with today's date\n5. Create record\n\nDO NOT USE:\n✗ Currency pair exists and user wants to update → Use update_currencies\n✗ User just wants to see rates → Use list_currencies\n✗ User wants to delete → Use delete_currency\n\nCRITICAL:\n- Always fetch BOTH buy and sale rates before creating\n- Pair format: \"BASE/QUOTE\" (e.g., \"EUR/USD\")\n- Never create without current rates",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFoCbVtsoalZyaQ",
+          "mode": "list",
+          "cachedResultName": "Currencies",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblFoCbVtsoalZyaQ"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Pair",
+              "displayName": "Pair",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Base Currency",
+              "displayName": "Base Currency",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "EUR",
+                  "value": "EUR"
+                },
+                {
+                  "name": "USD",
+                  "value": "USD"
+                },
+                {
+                  "name": "GBP",
+                  "value": "GBP"
+                },
+                {
+                  "name": "JPY",
+                  "value": "JPY"
+                },
+                {
+                  "name": "PLN",
+                  "value": "PLN"
+                },
+                {
+                  "name": "PLN/PLN",
+                  "value": "PLN/PLN"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Quote Currency",
+              "displayName": "Quote Currency",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "EUR",
+                  "value": "EUR"
+                },
+                {
+                  "name": "USD",
+                  "value": "USD"
+                },
+                {
+                  "name": "GBP",
+                  "value": "GBP"
+                },
+                {
+                  "name": "JPY",
+                  "value": "JPY"
+                },
+                {
+                  "name": "PLN",
+                  "value": "PLN"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Watchlist",
+                  "value": "Watchlist"
+                },
+                {
+                  "name": "Open Position",
+                  "value": "Open Position"
+                },
+                {
+                  "name": "Closed",
+                  "value": "Closed"
+                },
+                {
+                  "name": "Fiscal Cash",
+                  "value": "Fiscal Cash"
+                },
+                {
+                  "name": "Physical Cash",
+                  "value": "Physical Cash"
+                },
+                {
+                  "name": "On The Account",
+                  "value": "On The Account"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Entered",
+              "displayName": "Date Entered",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Amount Invested",
+              "displayName": "Amount Invested",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Rate",
+              "displayName": "Entry Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Buy Rate",
+              "displayName": "Buy Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Sale Rate",
+              "displayName": "Current Sale Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Buy Rate",
+              "displayName": "Current Buy Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Spread",
+              "displayName": "Spread",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Position Size",
+              "displayName": "Position Size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Actual Value in PLN",
+              "displayName": "Actual Value in PLN",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Rate",
+              "displayName": "Target Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss Rate",
+              "displayName": "Stop Loss Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thesis / Notes",
+              "displayName": "Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        576
+      ],
+      "id": "e15c695a-a1b0-43be-a679-9b15c9be30c7",
+      "name": "Create currencies",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new precious metal investment in the Precious Metals Investments table.\n\nREQUIRED FIELDS:\n- Name: Investment name (e.g., \"1oz Gold Coin\", \"GLD ETF\", \"Barrick Gold Stock\")\n- Type of Metal: Must be one of: Gold, Silver, Platinum, Palladium\n- Form: Must be one of: Physical (Coins/Bars), ETF, Mining Stock, Futures\n- Purchase Date: Auto-populate with today's date (YYYY-MM-DD format)\n- Current Price per Unit: MUST fetch from web_search (price depends on form!)\n\nOPTIONAL FIELDS:\n- Quantity: Amount owned (number)\n- Unit: Unit of measurement (e.g., \"oz\", \"shares\", \"contracts\")\n- Total Cost: Total purchase cost (number)\n- Current Total Value: Current total value (number)\n- Counterparty / Broker: Where purchased (text)\n- Investment Thesis / Notes: Investment reasoning (text)\n- Status: One of: Active, Sold (default: Active)\n\nUSE WHEN:\n✓ User says: \"Add gold\", \"Buy silver\", \"Track platinum position\"\n✓ User wants to create new precious metal investment\n\nWORKFLOW - CRITICAL:\n1. If user just says \"add gold\" or \"buy silver\" without specifics:\n   → ASK: \"What form? Physical (coins/bars), ETF, Mining Stock, or Futures?\"\n   → WAIT for user response before searching price\n\n2. Once form is known, call web_search based on form:\n   - Physical: \"[METAL] spot price per ounce\" (e.g., \"gold spot price per ounce\")\n   - ETF: \"[TICKER] stock price\" (e.g., \"GLD stock price\")\n   - Mining Stock: \"[TICKER] stock price\" (e.g., \"GOLD stock price\")\n   - Futures: \"[METAL] futures price\" (e.g., \"gold futures price\")\n\n3. Auto-populate \"Purchase Date\" with today's date\n4. Create record\n\nDO NOT USE:\n✗ Metal investment exists and user wants to update → Use update_precious_metals\n✗ User just wants to see holdings → Use list_precious_metals\n✗ User wants to delete → Use delete_precious_metal\n\nCRITICAL:\n- NEVER search for price without knowing the form (Physical/ETF/Stock/Futures)\n- Each form has completely different pricing\n- Physical gold ≠ GLD ETF ≠ Barrick Gold stock\n- Always ask for form if not specified",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblt1CtKAN5VN9QCt",
+          "mode": "list",
+          "cachedResultName": "Precious Metals Investments",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblt1CtKAN5VN9QCt"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type of Metal",
+              "displayName": "Type of Metal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Gold",
+                  "value": "Gold"
+                },
+                {
+                  "name": "Silver",
+                  "value": "Silver"
+                },
+                {
+                  "name": "Platinum",
+                  "value": "Platinum"
+                },
+                {
+                  "name": "Palladium",
+                  "value": "Palladium"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Form",
+              "displayName": "Form",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Physical (Coins/Bars)",
+                  "value": "Physical (Coins/Bars)"
+                },
+                {
+                  "name": "ETF",
+                  "value": "ETF"
+                },
+                {
+                  "name": "Mining Stock",
+                  "value": "Mining Stock"
+                },
+                {
+                  "name": "Futures",
+                  "value": "Futures"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Oz",
+                  "value": "Oz"
+                },
+                {
+                  "name": "Gram",
+                  "value": "Gram"
+                },
+                {
+                  "name": "Kg",
+                  "value": "Kg"
+                },
+                {
+                  "name": "Shares",
+                  "value": "Shares"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase Date",
+              "displayName": "Purchase Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Cost",
+              "displayName": "Total Cost",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase Price per Unit",
+              "displayName": "Purchase Price per Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Current Price per Unit",
+              "displayName": "Current Price per Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Total Value",
+              "displayName": "Current Total Value",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Counterparty / Broker",
+              "displayName": "Counterparty / Broker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Investment Thesis / Notes",
+              "displayName": "Investment Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Sold",
+                  "value": "Sold"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1392,
+        496
+      ],
+      "id": "32dc2339-ed6e-4154-8e04-0bc60049723f",
+      "name": "create_precious_metal",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing currency position in the Currencies table.\n\nREQUIRED:\n- id: Record ID (get from list_currencies first if not provided)\n\nUPDATABLE FIELDS:\n- Pair, Base Currency, Quote Currency, Status\n- Date Entered, Amount Invested, Entry Rate, Buy Rate\n- Current Sale Rate, Current Buy Rate, Spread\n- Actual Value in PLN, Target Rate, Stop Loss Rate\n- Thesis/Notes\n\nUSE WHEN:\n✓ User says: \"Update EUR/USD rate\", \"Change USD/PLN status to Closed\", \"Update forex notes\"\n✓ User wants to modify existing currency data\n\nWORKFLOW:\n1. If user doesn't provide record ID:\n   - Call list_currencies to find the record\n   - Extract record ID from results\n2. If updating rate fields (Current Buy/Sale Rate):\n   - Consider calling web_search: \"[PAIR] exchange rate\"\n   - But if user provides specific value, use that\n3. Call update_currencies with record ID and fields to update\n\nDO NOT USE:\n✗ Currency pair doesn't exist → Use create_currencies\n✗ User wants to delete → Use delete_currency\n✗ User just wants to view → Use list_currencies\n\nEXAMPLES:\nUser: \"Update EUR/USD to current rates\"\n→ 1. Call list_currencies, search for \"EUR/USD\"\n→ 2. Get record ID\n→ 3. Call web_search: \"EUR USD exchange rate\"\n→ 4. Call update_currencies with id and new rates\n\nUser: \"Close my USD/PLN position\"\n→ 1. Call list_currencies for USD/PLN\n→ 2. Get record ID\n→ 3. Call update_currencies with id and Status=\"Closed\"\n→ Note: NO web search needed for status change",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFoCbVtsoalZyaQ",
+          "mode": "list",
+          "cachedResultName": "Currencies",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblFoCbVtsoalZyaQ"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Pair",
+              "displayName": "Pair",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Base Currency",
+              "displayName": "Base Currency",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "EUR",
+                  "value": "EUR"
+                },
+                {
+                  "name": "USD",
+                  "value": "USD"
+                },
+                {
+                  "name": "GBP",
+                  "value": "GBP"
+                },
+                {
+                  "name": "JPY",
+                  "value": "JPY"
+                },
+                {
+                  "name": "PLN",
+                  "value": "PLN"
+                },
+                {
+                  "name": "PLN/PLN",
+                  "value": "PLN/PLN"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Quote Currency",
+              "displayName": "Quote Currency",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "EUR",
+                  "value": "EUR"
+                },
+                {
+                  "name": "USD",
+                  "value": "USD"
+                },
+                {
+                  "name": "GBP",
+                  "value": "GBP"
+                },
+                {
+                  "name": "JPY",
+                  "value": "JPY"
+                },
+                {
+                  "name": "PLN",
+                  "value": "PLN"
+                },
+                {
+                  "name": "CHF",
+                  "value": "CHF"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Watchlist",
+                  "value": "Watchlist"
+                },
+                {
+                  "name": "Open Position",
+                  "value": "Open Position"
+                },
+                {
+                  "name": "Closed",
+                  "value": "Closed"
+                },
+                {
+                  "name": "Fiscal Cash",
+                  "value": "Fiscal Cash"
+                },
+                {
+                  "name": "Physical Cash",
+                  "value": "Physical Cash"
+                },
+                {
+                  "name": "On The Account",
+                  "value": "On The Account"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Entered",
+              "displayName": "Date Entered",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Amount Invested",
+              "displayName": "Amount Invested",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Entry Rate",
+              "displayName": "Entry Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Buy Rate",
+              "displayName": "Buy Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Sale Rate",
+              "displayName": "Current Sale Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Buy Rate",
+              "displayName": "Current Buy Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Spread",
+              "displayName": "Spread",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Position Size",
+              "displayName": "Position Size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Actual Value in PLN",
+              "displayName": "Actual Value in PLN",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Rate",
+              "displayName": "Target Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Stop Loss Rate",
+              "displayName": "Stop Loss Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Thesis / Notes",
+              "displayName": "Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1536,
+        528
+      ],
+      "id": "b0e706b8-9b50-4432-95ca-47cfd149e6f9",
+      "name": "update_currencies",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing precious metal investment in the Precious Metals Investments table.\n\nREQUIRED:\n- id: Record ID (get from list_precious_metals first if not provided)\n\nUPDATABLE FIELDS:\n- Name, Type of Metal, Form, Quantity, Unit\n- Purchase Date, Total Cost\n- Current Price per Unit, Current Total Value\n- Counterparty / Broker, Investment Thesis / Notes, Status\n\nUSE WHEN:\n✓ User says: \"Update gold price\", \"Change silver quantity to 50oz\", \"Update metal notes\"\n✓ User wants to modify existing precious metal data\n\nWORKFLOW:\n1. If user doesn't provide record ID:\n   - Call list_precious_metals to find the record\n   - Extract record ID from results\n2. If updating \"Current Price per Unit\":\n   - Check the \"Form\" field in the record\n   - Call web_search based on form (see create_precious_metal for search queries)\n   - Or use user-provided value if given\n3. Call update_precious_metals with record ID and fields to update\n\nDO NOT USE:\n✗ Metal investment doesn't exist → Use create_precious_metal\n✗ User wants to delete → Use delete_precious_metal\n✗ User just wants to view → Use list_precious_metals\n\nEXAMPLES:\nUser: \"Update my gold ETF price\"\n→ 1. Call list_precious_metals, search for gold + ETF form\n→ 2. Get record ID and check which ETF (ticker)\n→ 3. Call web_search: \"[TICKER] stock price\"\n→ 4. Call update_precious_metals with id and new price\n\nUser: \"Mark my silver position as Sold\"\n→ 1. Call list_precious_metals for silver\n→ 2. Get record ID\n→ 3. Call update_precious_metals with id and Status=\"Sold\"\n→ Note: NO web search needed",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app21wolDItUqDWyZ",
+          "mode": "list",
+          "cachedResultName": "InvestingAssistant",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblt1CtKAN5VN9QCt",
+          "mode": "list",
+          "cachedResultName": "Precious Metals Investments",
+          "cachedResultUrl": "https://airtable.com/app21wolDItUqDWyZ/tblt1CtKAN5VN9QCt"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Type of Metal",
+              "displayName": "Type of Metal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Gold",
+                  "value": "Gold"
+                },
+                {
+                  "name": "Silver",
+                  "value": "Silver"
+                },
+                {
+                  "name": "Platinum",
+                  "value": "Platinum"
+                },
+                {
+                  "name": "Palladium",
+                  "value": "Palladium"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Form",
+              "displayName": "Form",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Physical (Coins/Bars)",
+                  "value": "Physical (Coins/Bars)"
+                },
+                {
+                  "name": "ETF",
+                  "value": "ETF"
+                },
+                {
+                  "name": "Mining Stock",
+                  "value": "Mining Stock"
+                },
+                {
+                  "name": "Futures",
+                  "value": "Futures"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Unit",
+              "displayName": "Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Oz",
+                  "value": "Oz"
+                },
+                {
+                  "name": "Gram",
+                  "value": "Gram"
+                },
+                {
+                  "name": "Kg",
+                  "value": "Kg"
+                },
+                {
+                  "name": "Shares",
+                  "value": "Shares"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase Date",
+              "displayName": "Purchase Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Cost",
+              "displayName": "Total Cost",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchase Price per Unit",
+              "displayName": "Purchase Price per Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Current Price per Unit",
+              "displayName": "Current Price per Unit",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Total Value",
+              "displayName": "Current Total Value",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Counterparty / Broker",
+              "displayName": "Counterparty / Broker",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Investment Thesis / Notes",
+              "displayName": "Investment Thesis / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Sold",
+                  "value": "Sold"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "ignoreFields": "sessionId, action, chatInput, toolCallId"
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1712,
+        496
+      ],
+      "id": "dad66389-bc88-4fd4-8815-490f15792666",
+      "name": "update_precious_metals",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "aaOyyM952kezt4S4",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        496
+      ],
+      "id": "9ac6aa70-ce2f-4ceb-9e18-ba57614a56fa",
+      "name": "Web_search",
+      "credentials": {
+        "serpApi": {
+          "id": "YPPwav8TkWLuSVUt",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "a7tfpq7BgWHeTfcy",
+          "mode": "list",
+          "cachedResultName": "InvestinAssistant - Evaluation",
+          "cachedResultUrl": "/projects/Sv4lgUO9dBU6W1hs/datatables/a7tfpq7BgWHeTfcy"
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        224
+      ],
+      "id": "7be46edb-dfab-4e11-9448-646c18eb8e84",
+      "name": "When fetching a dataset row"
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1392,
+        272
+      ],
+      "id": "7b44f5c7-6ac4-4882-aa1e-cb2a8ff099bb",
+      "name": "Evaluation1"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "3wIxCD4356reCO3m",
+          "mode": "list",
+          "cachedResultName": "InvestinAssistant - Evaluation Results",
+          "cachedResultUrl": "/projects/Sv4lgUO9dBU6W1hs/datatables/3wIxCD4356reCO3m"
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1728,
+        272
+      ],
+      "id": "98e485f2-a0bc-44b6-9872-15370e9888ba",
+      "name": "Set Output"
+    }
+  ],
+  "pinData": {
+    "When fetching a dataset row": [
+      {
+        "json": {
+          "query": "Add Apple Inc to my stock portfolio",
+          "expected_action": "create_stock",
+          "expected_ticker": "AAPL",
+          "test_name": "Create stock - Apple"
+        }
+      },
+      {
+        "json": {
+          "query": "I want to track Microsoft stock",
+          "expected_action": "create_stock",
+          "expected_ticker": "MSFT",
+          "test_name": "Create stock - Microsoft"
+        }
+      },
+      {
+        "json": {
+          "query": "Add Tesla to my stocks",
+          "expected_action": "create_stock",
+          "expected_ticker": "TSLA",
+          "test_name": "Create stock - Tesla"
+        }
+      },
+      {
+        "json": {
+          "query": "Add JPMorgan Chase stock to portfolio",
+          "expected_action": "create_stock",
+          "expected_ticker": "JPM",
+          "test_name": "Create stock - JPMorgan"
+        }
+      },
+      {
+        "json": {
+          "query": "Track Johnson & Johnson stock",
+          "expected_action": "create_stock",
+          "expected_ticker": "JNJ",
+          "test_name": "Create stock - Johnson & Johnson"
+        }
+      },
+      {
+        "json": {
+          "query": "Show me all my stocks",
+          "expected_action": "list_stocks",
+          "test_name": "List all stocks"
+        }
+      },
+      {
+        "json": {
+          "query": "What stocks do I have?",
+          "expected_action": "list_stocks",
+          "test_name": "List stocks - casual phrasing"
+        }
+      },
+      {
+        "json": {
+          "query": "Display my stock portfolio",
+          "expected_action": "list_stocks",
+          "test_name": "List stocks - portfolio view"
+        }
+      },
+      {
+        "json": {
+          "query": "Update Apple stock sector to Consumer Electronics",
+          "expected_action": "update_stock",
+          "expected_ticker": "AAPL",
+          "test_name": "Update stock - change sector"
+        }
+      },
+      {
+        "json": {
+          "query": "Change the name of MSFT stock to Microsoft Corporation",
+          "expected_action": "update_stock",
+          "expected_ticker": "MSFT",
+          "test_name": "Update stock - change name"
+        }
+      },
+      {
+        "json": {
+          "query": "For Tesla stock, update the sector to Automotive and notes to 'EV leader'",
+          "expected_action": "update_stock",
+          "expected_ticker": "TSLA",
+          "test_name": "Update stock - multiple fields"
+        }
+      },
+      {
+        "json": {
+          "query": "Add Euro to my currency portfolio",
+          "expected_action": "create_currency",
+          "expected_currency_code": "EUR",
+          "test_name": "Create currency - Euro"
+        }
+      },
+      {
+        "json": {
+          "query": "Track British Pound",
+          "expected_action": "create_currency",
+          "expected_currency_code": "GBP",
+          "test_name": "Create currency - GBP"
+        }
+      },
+      {
+        "json": {
+          "query": "Add Japanese Yen to currencies",
+          "expected_action": "create_currency",
+          "expected_currency_code": "JPY",
+          "test_name": "Create currency - JPY"
+        }
+      },
+      {
+        "json": {
+          "query": "I want to track Swiss Franc",
+          "expected_action": "create_currency",
+          "expected_currency_code": "CHF",
+          "test_name": "Create currency - Swiss Franc"
+        }
+      },
+      {
+        "json": {
+          "query": "Show me all currencies I'm tracking",
+          "expected_action": "list_currencies",
+          "test_name": "List all currencies"
+        }
+      },
+      {
+        "json": {
+          "query": "What currencies do I have?",
+          "expected_action": "list_currencies",
+          "test_name": "List currencies - casual"
+        }
+      },
+      {
+        "json": {
+          "query": "Display my currency portfolio",
+          "expected_action": "list_currencies",
+          "test_name": "List currencies - portfolio"
+        }
+      },
+      {
+        "json": {
+          "query": "Update EUR currency name to European Euro",
+          "expected_action": "update_currency",
+          "expected_currency_code": "EUR",
+          "test_name": "Update currency - change name"
+        }
+      },
+      {
+        "json": {
+          "query": "Add note to GBP: 'Post-Brexit volatility'",
+          "expected_action": "update_currency",
+          "expected_currency_code": "GBP",
+          "test_name": "Update currency - add notes"
+        }
+      },
+      {
+        "json": {
+          "query": "Change the symbol for Japanese Yen to ¥",
+          "expected_action": "update_currency",
+          "expected_currency_code": "JPY",
+          "test_name": "Update currency - change symbol"
+        }
+      },
+      {
+        "json": {
+          "query": "Add gold investment, I bought physical gold bars",
+          "expected_action": "create_precious_metal",
+          "expected_metal": "Gold",
+          "expected_form": "Physical",
+          "test_name": "Create precious metal - physical gold"
+        }
+      },
+      {
+        "json": {
+          "query": "Track silver ETF investment",
+          "expected_action": "create_precious_metal",
+          "expected_metal": "Silver",
+          "expected_form": "ETF",
+          "test_name": "Create precious metal - silver ETF"
+        }
+      },
+      {
+        "json": {
+          "query": "Add physical platinum to my portfolio",
+          "expected_action": "create_precious_metal",
+          "expected_metal": "Platinum",
+          "expected_form": "Physical",
+          "test_name": "Create precious metal - physical platinum"
+        }
+      },
+      {
+        "json": {
+          "query": "I want to track palladium",
+          "expected_action": "create_precious_metal",
+          "expected_metal": "Palladium",
+          "should_ask_for_form": true,
+          "test_name": "Create precious metal - palladium (no form)"
+        }
+      },
+      {
+        "json": {
+          "query": "Add gold mining stock investment",
+          "expected_action": "create_precious_metal",
+          "expected_metal": "Gold",
+          "expected_form": "Mining Stock",
+          "test_name": "Create precious metal - gold mining stock"
+        }
+      },
+      {
+        "json": {
+          "query": "Show me all my precious metal investments",
+          "expected_action": "list_precious_metals",
+          "test_name": "List all precious metals"
+        }
+      },
+      {
+        "json": {
+          "query": "What precious metals do I have?",
+          "expected_action": "list_precious_metals",
+          "test_name": "List precious metals - casual"
+        }
+      },
+      {
+        "json": {
+          "query": "Show me my gold investments",
+          "expected_action": "list_precious_metals",
+          "filter_by_metal": "Gold",
+          "test_name": "List precious metals - gold only"
+        }
+      },
+      {
+        "json": {
+          "query": "Update my gold investment form from Physical to ETF",
+          "expected_action": "update_precious_metal",
+          "expected_metal": "Gold",
+          "test_name": "Update precious metal - change form"
+        }
+      },
+      {
+        "json": {
+          "query": "Update silver quantity to 100 ounces",
+          "expected_action": "update_precious_metal",
+          "expected_metal": "Silver",
+          "test_name": "Update precious metal - change quantity"
+        }
+      },
+      {
+        "json": {
+          "query": "Add note to platinum investment: 'Long-term hold'",
+          "expected_action": "update_precious_metal",
+          "expected_metal": "Platinum",
+          "test_name": "Update precious metal - add notes"
+        }
+      },
+      {
+        "json": {
+          "query": "Show me my investments",
+          "expected_action": "clarify_or_list_all",
+          "test_name": "Ambiguous query - all investments"
+        }
+      },
+      {
+        "json": {
+          "query": "Add gold",
+          "expected_action": "create_precious_metal",
+          "should_ask_for_form": true,
+          "test_name": "CRITICAL - Incomplete precious metal info"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "list_precious_metals": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "list_currencies": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "list_stocks": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create_stock": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Base Schema": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Stocks": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create currencies": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create_precious_metal": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update_currencies": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update_precious_metals": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web_search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When fetching a dataset row": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Evaluation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation1": {
+      "main": [
+        [
+          {
+            "node": "Set Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Output": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c483228d-89ea-4c81-9584-40168c986c81",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "93b88b73d0d45ab2488fd62a8d05a8dee98523e9816dc1e0834441df2bdfc71d"
+  },
+  "id": "NarWZjCJGkUZ0Q87",
+  "tags": []
+}
